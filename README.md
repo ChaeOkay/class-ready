@@ -15,5 +15,14 @@ how that tracking works today and where it falls short.
 
 Prototypes will use synthetic data.
 
+## Operational outcomes
+
+"Time to restore instructional access," measured two ways:
+
+| Measure | What it is |
+|---|---|
+| Time to resolution | First original device report to the original device returned and confirmed working at the school. |
+| Time to interim | First original device report to the loaner confirmed working at the school. |
+
 See the [Vision Canvas](VISION.md) for the working hypothesis,
 evidence, and open questions.

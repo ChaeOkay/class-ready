@@ -69,6 +69,8 @@ first report to confirmed working.
 
 ### Initial success measures
 
+"Time to restore instructional access," measured two ways:
+
 - **Time to interim:** first original device report to the loaner
   confirmed working at the school.
 - **Time to resolution:** first original device report to the original
