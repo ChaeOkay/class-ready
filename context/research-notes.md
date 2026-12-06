@@ -30,6 +30,16 @@ Sources were read on 2026-12-06; some through cached copies.
   access-status feature:
   <https://www.incidentiq.com/blog/student-device-management-eoy-tracking-budget-risk>.
 
+- **Device checks.** A "listening check" described in a technical
+  assistance flyer for children with hearing devices includes a visual
+  inspection and a sound check run on each device separately, including a
+  remote-microphone system. The flyer calls the sound check a "Ling 6"
+  sound check. The flyer
+  names no publisher or date (the web address suggests an Indiana state
+  program) and does not say who runs the check or how often:
+  <https://secure.in.gov/health/cdhhe/files/IDEAL-Listening-Check-flyer.pdf>.
+  This is one published example. Practices may vary across settings.
+
 ## Open questions
 
 Questions that could change the prototype:
