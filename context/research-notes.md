@@ -8,6 +8,10 @@ Sources were read on 2026-12-06; some through cached copies.
 
 In one special education setting where the author worked, a classroom assistive listening device failed repeatedly. Staff used workarounds while coordinating troubleshooting and arranging a loaner. Access to hearing was severely compromised. Planned instruction was deferred while staff worked to restore access. This is a firsthand recollection from one setting. It is not linked to any named student, school, or district, and the author does not present it as a study.
 
+Staff ran routine day-to-day device checks, and staff or the student
+could confirm that a check passed. The author does not know a formal name
+for these checks.
+
 ## Sourced findings
 
 - **Compatibility.** Phonak documents that the Roger Touchscreen Mic can
@@ -33,6 +37,15 @@ In one special education setting where the author worked, a classroom assistive 
   create inconsistencies in inventory records. It describes no
   access-status feature:
   <https://www.incidentiq.com/blog/student-device-management-eoy-tracking-budget-risk>.
+
+- **Device checks.** A "listening check" described in a technical
+  assistance flyer for children with hearing devices includes a visual
+  inspection and a sound check run on each device separately, including a
+  remote-microphone system. The flyer names no publisher or date (the web
+  address suggests an Indiana state program) and does not say who runs the
+  check or how often: <https://secure.in.gov/health/cdhhe/files/IDEAL-Listening-Check-flyer.pdf>.
+  One source; not shown to be a standard name or to match the author's
+  setting.
 
 ## Open questions
 
