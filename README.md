@@ -1,16 +1,17 @@
 # Class Ready
-Product ownership case study using Full-Stack Agentic Development (FSAD). 
+Product ownership case study using Full-Stack Agentic Development (FSAD).
 
-**Status: Phase 1 — Customer and problem discovery**
+**Status: Phase 2 — Desired outcome defined**
 
-Class Ready explores how K–12 schools restore instructional access
-when a student’s device is unavailable.
+Class Ready explores how a district can track a failed assistive device,
+such as a classroom assistive listening device, from first report to
+confirmed working.
 
-The starting hypothesis is that tracking instructional access separately
-from device repair could help school staff see when a student can
-participate in class again. Discovery will clarify who needs that
-information, how they get it today, and where the current workflow
-falls short.
+The starting hypothesis is that if the original device, the loaner, and
+the school's confirmation are tracked separately, the educational
+audiologist who manages the district's assistive devices can tell which
+issues are still open and how long each one took. Discovery will clarify
+how that tracking works today and where it falls short.
 
 Prototypes will use synthetic data.
 
