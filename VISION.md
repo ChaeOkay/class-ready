@@ -7,7 +7,7 @@ Evidence and sources: see the [research notes](https://github.com/ChaeOkay/class
 
 ## Customer context
 
-K–12 students with disabilities may depend on a district-owned assistive
+Some K–12 students with disabilities depend on a district-owned assistive
 device, such as a classroom assistive listening microphones, in order to access
 instruction. The district educational audiologist oversees and manages technical devices shared across schools.
 
@@ -100,7 +100,6 @@ working, on synthetic data with anonymous identifiers.
 
 Non-goals:
 
-- General-education laptop loaner workflows.
 - Market sizing, pricing, or business-case claims.
 - Compliance or legal determinations.
 - Device telemetry or MDM integration.
@@ -111,8 +110,6 @@ Boundaries for AI collaborators: treat AI suggestions as hypotheses,
 cite sources for external claims, and do not invent evidence or
 experiences.
 
-Constraints: synthetic data only; six-hour initial build and
-presentation budget.
 
 ## Business rules
 
