@@ -1,5 +1,20 @@
 # CLAUDE.md
 
+## Working on Class Ready
+
+- Start with `VISION.md` and the relevant accepted entries in `decisions.md`.
+  Read `context/interaction-states.md` before changing workflow behavior.
+- Stay within the agreed prototype scope. If the docs conflict or a rule
+  is undecided, surface the question before implementing that behavior.
+- Use synthetic examples only. Keep private correspondence, firsthand
+  student accounts, and details that could connect a scenario to the
+  project owner, a student, or a school out of every tracked file,
+  including `scratch/`, fixtures, and demo assets.
+- Verify changes against the acceptance scenario. Report what you checked,
+  what happened, and what remains unverified.
+- Get explicit approval before publishing, pushing to `main`, or
+  rewriting history.
+
 ## Decision logging
 
 [decisions.md](decisions.md) records product decisions the user has explicitly
