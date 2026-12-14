@@ -6,10 +6,12 @@ Product ownership case study using Full-Stack Agentic Development (FSAD).
 Class Ready explores how a public school district can track a student's defective assistive listening device from first report to confirmed working.
 
 ## Problem
-Educational audiologists struggle to keep track of assistive listening devices and repairs. They must operate with urgency given the impact a failed device has on student learning, and they often travel between multiple sites in one day.
+
+When an assistive listening device fails, its repair status alone doesn’t tell the educational audiologist whether the student has a working device at school.
 
 ## Hypothesis
-An educational audiologist can't see in one place where a device issue stands between the first report and the device being confirmed working. If the original device, the loaner, and the school's confirmation are tracked separately, the audiologist can tell which issues are still open and how long each one took.
+
+Tracking the original device, any loaner, and the school’s confirmation in one place could help audiologists see which issues are still open and how long it took to confirm a working device.
 
 ## Goals
 "Time to restore instructional access," measured two ways:
