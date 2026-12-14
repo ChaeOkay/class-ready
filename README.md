@@ -23,3 +23,7 @@ Tracking the original device, any loaner, and the school’s confirmation in one
 
 See the [Vision Canvas](VISION.md) for the evidence behind the hypothesis
 and open questions.
+
+Design system: [style guide](design-system/style-guide.html) and
+[tokens](design-system/design-tokens.json). A prototype style guide;
+open the HTML file in a browser.

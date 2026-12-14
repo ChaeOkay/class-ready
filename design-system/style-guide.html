@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class Ready design system v0.1</title>
+<style>
+/* Class Ready design tokens v0.1 (prototype). design-tokens.json is the source of truth; keep this file in sync with it by hand.
+   Synthetic portfolio project. Not an Incident IQ product or brand. */
+:root{
+  /* neutral */
+  --cr-color-page: #F5F7FA;
+  --cr-color-surface: #FFFFFF;
+  --cr-color-surface-2: #EDF1F5;
+  --cr-color-border: #CBD5DF;
+  --cr-color-border-strong: #66768A;
+  --cr-color-text: #101C28;
+  --cr-color-text-2: #334354;
+  --cr-color-text-3: #415164;
+  /* brand */
+  --cr-color-brand-50: #E6F0F8;
+  --cr-color-brand-100: #CFE2F1;
+  --cr-color-brand-600: #1A5B8A;
+  --cr-color-brand-700: #134B74;
+  --cr-color-brand-800: #0E3A5C;
+  --cr-color-brand-900: #0A2A43;
+  --cr-color-focus: #0E3A5C;
+  /* status (bg / fg text+icon / border) */
+  --cr-status-reported-bg: #E7ECF2; --cr-status-reported-fg: #1F3347; --cr-status-reported-border: #52667D;
+  --cr-status-repairing-bg: #E1EDFA; --cr-status-repairing-fg: #0F3C6E; --cr-status-repairing-border: #3A78BB;
+  --cr-status-waiting-bg: #EDE7F9; --cr-status-waiting-fg: #3E2476; --cr-status-waiting-border: #7455B8;
+  --cr-status-pending-bg: #FCEFC9; --cr-status-pending-fg: #5A3500; --cr-status-pending-border: #A8740C;
+  --cr-status-confirmed-bg: #E0F2E8; --cr-status-confirmed-fg: #0F4228; --cr-status-confirmed-border: #2F8658;
+  --cr-status-failed-bg: #FBE6E3; --cr-status-failed-fg: #76201A; --cr-status-failed-border: #B84A41;
+  --cr-status-unknown-bg: #F1F3F6; --cr-status-unknown-fg: #2F3E50; --cr-status-unknown-border: #66768A;
+  --cr-status-done-bg: #DDE3E9; --cr-status-done-fg: #1B2B3B; --cr-status-done-border: #4A5A6C;
+  /* type */
+  --cr-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --cr-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --cr-display-size: 1.875rem; --cr-display-lh: 2.375rem;
+  --cr-h1-size: 1.625rem; --cr-h1-lh: 2.125rem;
+  --cr-h2-size: 1.375rem; --cr-h2-lh: 1.875rem;
+  --cr-h3-size: 1.1875rem; --cr-h3-lh: 1.625rem;
+  --cr-body-lg-size: 1.125rem; --cr-body-lg-lh: 1.75rem;
+  --cr-body-size: 1.0625rem; --cr-body-lh: 1.625rem;
+  --cr-label-size: 1rem; --cr-label-lh: 1.5rem;
+  --cr-status-size: 0.875rem; --cr-status-lh: 1.25rem;
+  --cr-caption-size: 0.875rem; --cr-caption-lh: 1.25rem;
+  --cr-status-size: 0.875rem; --cr-status-lh: 1.25rem;
+  /* space (4px base) */
+  --cr-space-0: 0rem;
+  --cr-space-1: 0.25rem;
+  --cr-space-2: 0.5rem;
+  --cr-space-3: 0.75rem;
+  --cr-space-4: 1rem;
+  --cr-space-5: 1.25rem;
+  --cr-space-6: 1.5rem;
+  --cr-space-7: 1.75rem;
+  --cr-space-8: 2rem;
+  --cr-space-9: 3rem;
+  --cr-space-10: 4rem;
+  /* shape, elevation */
+  --cr-radius-sm: 6px;
+  --cr-radius-md: 10px;
+  --cr-radius-lg: 14px;
+  --cr-radius-pill: 999px;
+  --cr-shadow-1: 0 1px 2px rgba(16,28,40,.10), 0 1px 1px rgba(16,28,40,.06);
+  --cr-shadow-2: 0 6px 16px rgba(16,28,40,.12), 0 1px 3px rgba(16,28,40,.08);
+  /* layout */
+  --cr-margin: 1rem; --cr-gutter: 1rem; --cr-content-max: 75rem;
+  --cr-touch-min: 44px; --cr-touch-comfortable: 48px; --cr-touch-gap: 8px;
+  --cr-thumb: 64px;
+  /* motion */
+  --cr-dur-fast: 120ms;
+  --cr-dur-base: 200ms;
+  --cr-dur-slow: 320ms;
+  --cr-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+/* Desktop type + layout. Breakpoints: sm 600, md 840, lg 1200 (px). Media queries cannot read custom properties. */
+@media (min-width:600px){:root{--cr-margin:1.5rem;--cr-gutter:1.5rem}}
+@media (min-width:840px){:root{
+  --cr-display-size: 2.5rem; --cr-display-lh: 3rem;
+  --cr-h1-size: 2rem; --cr-h1-lh: 2.5rem;
+  --cr-h2-size: 1.5rem; --cr-h2-lh: 2rem;
+  --cr-h3-size: 1.25rem; --cr-h3-lh: 1.75rem;
+  --cr-body-size: 1rem; --cr-body-lh: 1.5rem;
+}}
+@media (min-width:1200px){:root{--cr-margin:2rem}}
+
+/* ===== Class Ready — base + components (uses tokens.css variables) ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--cr-color-page);color:var(--cr-color-text);
+  font-family:var(--cr-font-sans);font-size:var(--cr-body-size);line-height:var(--cr-body-lh);
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg{max-width:100%}
+a{color:var(--cr-color-brand-700);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+code,pre,.cr-mono{font-family:var(--cr-font-mono)}
+code{font-size:.9em;background:var(--cr-color-surface-2);padding:1px 6px;border-radius:var(--cr-radius-sm)}
+
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:var(--cr-space-4);top:-100px;background:var(--cr-color-surface);color:var(--cr-color-brand-800);
+  padding:var(--cr-space-3) var(--cr-space-4);border-radius:var(--cr-radius-md);font-weight:600;z-index:100;border:2px solid var(--cr-color-brand-800)}
+.skip:focus{top:var(--cr-space-4)}
+
+:focus-visible{outline:3px solid var(--cr-color-focus);outline-offset:2px;border-radius:var(--cr-radius-sm)}
+.on-dark :focus-visible{outline-color:#fff}
+
+/* ---------- Icons ---------- */
+.cr-icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.cr-icon--lg{width:24px;height:24px}
+.cr-icon--xl{width:32px;height:32px}
+
+/* ---------- Status badge ----------
+   Colour + icon + word + border style. Solid border = confirmed fact; dashed = not yet confirmed. */
+.cr-badge{display:inline-flex;align-items:center;gap:var(--cr-space-2);min-height:32px;padding:4px 12px 4px 10px;
+  border:2px solid var(--b);border-radius:var(--cr-radius-pill);background:var(--bg);color:var(--fg);
+  font-size:var(--cr-status-size);line-height:var(--cr-status-lh);font-weight:700;letter-spacing:.01em;white-space:normal}
+.cr-badge .cr-icon{width:18px;height:18px}
+.cr-badge--lg{min-height:40px;padding:6px 16px 6px 12px;font-size:1rem;line-height:1.5rem}
+.cr-badge--lg .cr-icon{width:22px;height:22px}
+.cr-badge--dashed{border-style:dashed}
+.cr-badge--reported {--bg:var(--cr-status-reported-bg); --fg:var(--cr-status-reported-fg); --b:var(--cr-status-reported-border)}
+.cr-badge--repairing{--bg:var(--cr-status-repairing-bg);--fg:var(--cr-status-repairing-fg);--b:var(--cr-status-repairing-border)}
+.cr-badge--waiting  {--bg:var(--cr-status-waiting-bg);  --fg:var(--cr-status-waiting-fg);  --b:var(--cr-status-waiting-border)}
+.cr-badge--pending  {--bg:var(--cr-status-pending-bg);  --fg:var(--cr-status-pending-fg);  --b:var(--cr-status-pending-border);border-style:dashed}
+.cr-badge--confirmed{--bg:var(--cr-status-confirmed-bg);--fg:var(--cr-status-confirmed-fg);--b:var(--cr-status-confirmed-border)}
+.cr-badge--failed   {--bg:var(--cr-status-failed-bg);   --fg:var(--cr-status-failed-fg);   --b:var(--cr-status-failed-border)}
+.cr-badge--unknown  {--bg:var(--cr-status-unknown-bg);  --fg:var(--cr-status-unknown-fg);  --b:var(--cr-status-unknown-border);border-style:dashed}
+/* Issue-track badges are deliberately neutral: colour describes device access, not workflow progress. */
+.cr-badge--issue{--bg:var(--cr-color-surface);--fg:var(--cr-color-text-2);--b:var(--cr-color-border-strong);font-weight:600}
+
+/* ---------- Buttons ---------- */
+.cr-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--cr-space-2);
+  min-height:var(--cr-touch-comfortable);min-width:var(--cr-touch-min);padding:0 var(--cr-space-5);
+  border:2px solid transparent;border-radius:var(--cr-radius-md);font:inherit;font-size:1rem;line-height:1.5rem;font-weight:600;
+  cursor:pointer;text-decoration:none;transition:background-color var(--cr-dur-fast) var(--cr-ease),border-color var(--cr-dur-fast) var(--cr-ease),box-shadow var(--cr-dur-fast) var(--cr-ease)}
+.cr-btn--sm{min-height:var(--cr-touch-min)}
+.cr-btn--block{display:flex;width:100%}
+.cr-btn--primary{background:var(--cr-color-brand-600);color:#fff}
+.cr-btn--secondary{background:var(--cr-color-surface);color:var(--cr-color-brand-800);border-color:var(--cr-color-brand-700)}
+.cr-btn--tertiary{background:transparent;color:var(--cr-color-brand-700);padding:0 var(--cr-space-3)}
+.cr-btn--tertiary .label{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (hover:hover){
+  .cr-btn--primary:hover{background:var(--cr-color-brand-700)}
+  .cr-btn--secondary:hover{background:var(--cr-color-brand-50)}
+  .cr-btn--tertiary:hover{background:var(--cr-color-brand-50)}
+}
+.cr-btn--primary:active{background:var(--cr-color-brand-800)}
+.cr-btn--secondary:active{background:var(--cr-color-brand-100)}
+.cr-btn[aria-disabled="true"],.cr-btn:disabled{background:var(--cr-color-surface-2);color:#56667A;border-color:var(--cr-color-border);cursor:not-allowed}
+.cr-btn[aria-busy="true"]{cursor:progress}
+.cr-spin{animation:cr-spin 1.2s linear infinite}
+@keyframes cr-spin{to{transform:rotate(360deg)}}
+
+/* ---------- Card, list ---------- */
+.cr-card{background:var(--cr-color-surface);border:1px solid var(--cr-color-border);border-radius:var(--cr-radius-lg);box-shadow:var(--cr-shadow-1);padding:var(--cr-space-4)}
+.cr-list{display:grid;gap:var(--cr-space-3)}
+.cr-issue{position:relative;display:grid;gap:var(--cr-space-3)}
+.cr-issue__top{display:flex;gap:var(--cr-space-3);align-items:flex-start}
+.cr-issue__head{flex:1;min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--cr-space-2) var(--cr-space-3)}
+.cr-issue__head>div{display:grid;gap:2px}
+.cr-issue__title{font-size:var(--cr-h3-size);line-height:var(--cr-h3-lh);font-weight:700}
+.cr-issue__title{display:flex;align-items:center;gap:var(--cr-space-2)}
+.cr-issue__title .cr-icon{color:var(--cr-color-brand-700)}
+.cr-issue__title a{color:var(--cr-color-text);text-decoration:none}
+.cr-issue__title a::after{content:"";position:absolute;inset:0;border-radius:var(--cr-radius-lg)}
+.cr-issue:focus-within{outline:3px solid var(--cr-color-focus);outline-offset:2px}
+.cr-issue :focus-visible{outline:none}
+@media (hover:hover){.cr-issue:hover{border-color:var(--cr-color-border-strong);box-shadow:var(--cr-shadow-2)}}
+.cr-issue__age{font-size:var(--cr-caption-size);line-height:var(--cr-caption-lh);font-weight:600;color:var(--cr-color-text-2)}
+.cr-issue__rows{display:grid;gap:var(--cr-space-3)}
+.cr-issue__row{display:grid;gap:var(--cr-space-1)}
+.cr-issue__row dt{font-size:var(--cr-caption-size);line-height:var(--cr-caption-lh);font-weight:600;color:var(--cr-color-text-3)}
+.cr-issue__row dd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cr-space-2) var(--cr-space-3)}
+.cr-meta{display:inline-flex;align-items:center;gap:var(--cr-space-2);font-size:var(--cr-caption-size);line-height:var(--cr-caption-lh);font-weight:500;color:var(--cr-color-text-2)}
+.cr-issue__foot{display:flex;align-items:center;justify-content:space-between;gap:var(--cr-space-3);color:var(--cr-color-text-3);font-size:var(--cr-caption-size);line-height:var(--cr-caption-lh);border-top:1px solid var(--cr-color-border);padding-top:var(--cr-space-3)}
+.cr-issue__foot .cr-icon{color:var(--cr-color-text-3)}
+.cr-issue__foot{flex-wrap:wrap}
+.cr-issue__end{display:inline-flex;align-items:center;gap:var(--cr-space-3);margin-left:auto}
+.cr-dist{display:inline-flex;align-items:center;gap:var(--cr-space-1);font-weight:600;color:var(--cr-color-text-2)}
+.cr-dist .cr-icon{color:var(--cr-color-brand-700)}
+.cr-dist--quiet{font-weight:500;color:var(--cr-color-text-3)}
+.cr-thumb{flex:none;display:grid;place-items:center;width:var(--cr-thumb);height:var(--cr-thumb);border-radius:var(--cr-radius-md);background:var(--cr-color-brand-50);color:var(--cr-color-brand-800);border:1px solid var(--cr-color-border-strong);overflow:hidden}
+.cr-thumb img{width:100%;height:100%;object-fit:cover}
+.cr-thumb--empty{background:var(--cr-color-surface-2);color:var(--cr-color-text-3);border-style:dashed}
+
+/* ---------- Alerts ---------- */
+.cr-alert{display:flex;gap:var(--cr-space-3);padding:var(--cr-space-4);border-radius:var(--cr-radius-md);border:2px solid var(--b);background:var(--bg);color:var(--fg)}
+.cr-alert .cr-icon{width:24px;height:24px;margin-top:1px}
+.cr-alert__title{font-weight:700}
+.cr-alert__body{display:grid;gap:var(--cr-space-1)}
+.cr-alert--info{--bg:var(--cr-status-repairing-bg);--fg:var(--cr-status-repairing-fg);--b:var(--cr-status-repairing-border)}
+.cr-alert--pending{--bg:var(--cr-status-pending-bg);--fg:var(--cr-status-pending-fg);--b:var(--cr-status-pending-border);border-style:dashed}
+.cr-alert--failed{--bg:var(--cr-status-failed-bg);--fg:var(--cr-status-failed-fg);--b:var(--cr-status-failed-border)}
+.cr-alert--success{--bg:var(--cr-status-confirmed-bg);--fg:var(--cr-status-confirmed-fg);--b:var(--cr-status-confirmed-border)}
+
+/* ---------- Empty / loading ---------- */
+.cr-empty{display:grid;justify-items:center;text-align:center;gap:var(--cr-space-3);padding:var(--cr-space-8) var(--cr-space-5)}
+.cr-empty__icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--cr-color-brand-50);color:var(--cr-color-brand-800);border:2px solid var(--cr-color-brand-100)}
+.cr-empty h3{font-size:var(--cr-h3-size);line-height:var(--cr-h3-lh);font-weight:700}
+.cr-empty p{max-width:34ch;color:var(--cr-color-text-2)}
+.cr-skel{display:grid;gap:var(--cr-space-3)}
+.cr-skel i{display:block;height:16px;border-radius:var(--cr-radius-sm);background:var(--cr-color-surface-2);border:1px solid var(--cr-color-border)}
+.cr-skel i.pill{height:32px;width:9.5rem;border-radius:var(--cr-radius-pill)}
+.cr-skel i.w60{width:60%}.cr-skel i.w40{width:40%}.cr-skel i.w80{width:80%}
+
+/* ---------- Segmented tabs ---------- */
+.cr-tabs{display:flex;gap:var(--cr-space-1);padding:var(--cr-space-1);background:var(--cr-color-surface-2);border-radius:var(--cr-radius-md);border:1px solid var(--cr-color-border)}
+.cr-tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:var(--cr-touch-min);border-radius:var(--cr-radius-sm);color:var(--cr-color-text-2);font-weight:600;text-decoration:none;padding:0 var(--cr-space-3)}
+.cr-tabs a[aria-current="page"]{background:var(--cr-color-surface);color:var(--cr-color-brand-800);box-shadow:var(--cr-shadow-1);border:2px solid var(--cr-color-brand-700)}
+
+/* ---------- Three tracks panel ---------- */
+.cr-tracks{display:grid;gap:var(--cr-space-3)}
+.cr-track{display:grid;gap:var(--cr-space-2);padding:var(--cr-space-4);border:1px solid var(--cr-color-border);border-radius:var(--cr-radius-md);background:var(--cr-color-surface)}
+.cr-track h4{font-size:var(--cr-caption-size);line-height:var(--cr-caption-lh);font-weight:700;color:var(--cr-color-text-3);letter-spacing:.02em}
+.cr-track p{color:var(--cr-color-text-2);font-size:var(--cr-caption-size);line-height:1.5}
+@media (min-width:840px){.cr-tracks{grid-template-columns:repeat(3,1fr)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0.01ms!important;animation:none!important}
+}
+@media (forced-colors:active){.cr-badge,.cr-alert,.cr-btn{border:2px solid CanvasText}.cr-badge--pending,.cr-badge--unknown,.cr-alert--pending{border-style:dashed}}
+
+/* ===== Style-guide page chrome (not part of the product tokens) ===== */
+.g-header{background:var(--cr-color-brand-900);color:#fff;padding:var(--cr-space-5) var(--cr-margin)}
+.g-header__in{max-width:var(--cr-content-max);margin:0 auto;display:flex;flex-wrap:wrap;gap:var(--cr-space-3) var(--cr-space-6);align-items:center;justify-content:space-between}
+.g-brand{display:flex;align-items:center;gap:var(--cr-space-3);font-weight:700;font-size:1.125rem}
+.g-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#fff;color:var(--cr-color-brand-800)}
+.g-header small{display:block;font-weight:500;color:#D6E4F0;font-size:.875rem;line-height:1.25rem}
+.g-pill{border:2px solid #9FBBD3;border-radius:999px;padding:2px 12px;font-size:.875rem;font-weight:600;color:#fff}
+.g-shell{max-width:var(--cr-content-max);margin:0 auto;padding:0 var(--cr-margin) var(--cr-space-10);display:grid;gap:var(--cr-space-6)}
+.g-nav{position:static;padding:var(--cr-space-4) 0 0}
+.g-nav ul{display:flex;flex-wrap:wrap;gap:var(--cr-space-2)}
+.g-nav a{display:inline-flex;align-items:center;min-height:var(--cr-touch-min);padding:0 var(--cr-space-4);border-radius:var(--cr-radius-pill);border:1px solid var(--cr-color-border-strong);background:var(--cr-color-surface);color:var(--cr-color-text);text-decoration:none;font-weight:600;font-size:.9375rem}
+@media (hover:hover){.g-nav a:hover{background:var(--cr-color-brand-50);border-color:var(--cr-color-brand-700)}}
+@media (min-width:1100px){
+  .g-shell{grid-template-columns:200px minmax(0,1fr);gap:var(--cr-space-8);align-items:start}
+  .g-nav{position:sticky;top:var(--cr-space-4);padding-top:var(--cr-space-6)}
+  .g-nav ul{flex-direction:column;gap:2px}
+  .g-nav a{border:0;background:transparent;border-radius:var(--cr-radius-md);width:100%}
+}
+.g-main{display:grid;gap:var(--cr-space-9);min-width:0;padding-top:var(--cr-space-5)}
+.g-sec{display:grid;gap:var(--cr-space-5);scroll-margin-top:var(--cr-space-4);min-width:0}
+.g-sec>h1,.g-sec>h2{font-size:var(--cr-h1-size);line-height:var(--cr-h1-lh);font-weight:700;letter-spacing:-.01em;padding-bottom:var(--cr-space-3);border-bottom:2px solid var(--cr-color-border)}
+.g-sec>h3{font-size:var(--cr-h2-size);line-height:var(--cr-h2-lh);font-weight:700;margin-top:var(--cr-space-3)}
+.g-panel .ph{font-size:var(--cr-h3-size);line-height:var(--cr-h3-lh);font-weight:700;margin:0 0 var(--cr-space-2)}
+.g-lead{font-size:var(--cr-body-lg-size);line-height:var(--cr-body-lg-lh);color:var(--cr-color-text-2);max-width:68ch}
+.g-sec p{max-width:72ch}
+.g-note{border-left:4px solid var(--cr-color-brand-600);background:var(--cr-color-brand-50);padding:var(--cr-space-3) var(--cr-space-4);border-radius:0 var(--cr-radius-md) var(--cr-radius-md) 0;max-width:80ch}
+.g-note--prov{border-left-color:var(--cr-status-pending-border);background:var(--cr-status-pending-bg);color:var(--cr-status-pending-fg)}
+.g-tag{display:inline-block;font-size:.8125rem;line-height:1.25rem;font-weight:700;padding:0 8px;border-radius:6px;border:1px solid var(--cr-status-pending-border);background:var(--cr-status-pending-bg);color:var(--cr-status-pending-fg);vertical-align:2px;margin-left:6px;letter-spacing:.02em}
+.g-grid{display:grid;gap:var(--cr-space-4)}
+.g-grid--2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g-grid--3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.g-grid--4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.g-panel{background:var(--cr-color-surface);border:1px solid var(--cr-color-border);border-radius:var(--cr-radius-lg);padding:var(--cr-space-5);min-width:0}
+.g-panel--tint{background:var(--cr-color-surface-2)}
+.g-panel h4{margin-bottom:var(--cr-space-2)}
+.g-label{font-size:.8125rem;line-height:1.25rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cr-color-text-3)}
+.g-principle{display:grid;gap:var(--cr-space-2);align-content:start}
+.g-principle .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cr-color-brand-800);color:#fff;font-weight:700;font-size:.9375rem}
+
+/* swatches */
+.sw{border:1px solid var(--cr-color-border);border-radius:var(--cr-radius-md);overflow:hidden;background:var(--cr-color-surface);display:grid}
+.sw__chip{min-height:84px;padding:var(--cr-space-3);display:flex;align-items:flex-end;justify-content:space-between;gap:8px;font-weight:700;font-size:.9375rem}
+.sw__meta{padding:var(--cr-space-3);display:grid;gap:2px;font-size:.875rem;line-height:1.25rem}
+.sw__meta b{font-size:.9375rem}
+.sw__meta code{background:none;padding:0;color:var(--cr-color-text-2)}
+.lvl{display:inline-block;font-size:.75rem;line-height:1rem;font-weight:800;padding:1px 6px;border-radius:4px;background:#fff;color:#0F4228;border:1px solid #2F8658;letter-spacing:.03em}
+.lvl--aa{color:#0F3C6E;border-color:#3A78BB}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--cr-color-border);border-radius:var(--cr-radius-md);background:var(--cr-color-surface)}
+table{border-collapse:collapse;width:100%;font-size:.9375rem;line-height:1.4}
+caption{text-align:left;padding:var(--cr-space-3) var(--cr-space-4);font-weight:700;color:var(--cr-color-text-2)}
+th,td{text-align:left;padding:var(--cr-space-3) var(--cr-space-4);border-top:1px solid var(--cr-color-border);vertical-align:top}
+thead th{background:var(--cr-color-surface-2);font-weight:700;border-top:0;white-space:nowrap}
+tbody th{font-weight:600}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.demo{background:var(--cr-color-surface);border:1px solid var(--cr-color-border);border-radius:var(--cr-radius-lg);overflow:hidden;min-width:0}
+.demo__stage{padding:var(--cr-space-5);display:flex;flex-wrap:wrap;gap:var(--cr-space-3);align-items:center;background:var(--cr-color-page)}
+.demo__stage--col{display:grid;align-items:start}
+.demo__cap{max-width:none!important;padding:var(--cr-space-3) var(--cr-space-5);border-top:1px solid var(--cr-color-border);font-size:.9375rem;color:var(--cr-color-text-2)}
+.demo details{border-top:1px solid var(--cr-color-border)}
+.demo summary{cursor:pointer;padding:0 var(--cr-space-5);min-height:var(--cr-touch-min);display:flex;align-items:center;font-weight:600;color:var(--cr-color-brand-800);font-size:.9375rem}
+.demo pre{margin:0;padding:var(--cr-space-4) var(--cr-space-5);background:#0E1B27;color:#E6EEF6;overflow:auto;font-size:.8125rem;line-height:1.55}
+
+.ruler{display:flex;flex-wrap:wrap;gap:var(--cr-space-5);align-items:flex-end}
+.ruler figure{display:grid;gap:var(--cr-space-2);justify-items:start}
+.ruler .box{display:grid;place-items:center;background:var(--cr-color-brand-100);border:2px dashed var(--cr-color-brand-700);color:var(--cr-color-brand-800);font-weight:700;font-size:.8125rem;border-radius:4px}
+.ruler figcaption{font-size:.875rem;color:var(--cr-color-text-2);max-width:26ch}
+.sp{display:flex;align-items:center;gap:var(--cr-space-3);font-size:.9375rem;min-height:28px}
+.sp i{display:block;height:16px;background:var(--cr-color-brand-600);border-radius:3px}
+.sp code{min-width:5.2rem}
+
+.iconcell{display:grid;justify-items:center;gap:var(--cr-space-2);text-align:center;padding:var(--cr-space-4) var(--cr-space-3);border:1px solid var(--cr-color-border);border-radius:var(--cr-radius-md);background:var(--cr-color-surface);font-size:.875rem;line-height:1.25rem}
+.iconcell .cr-icon{width:28px;height:28px;color:var(--cr-color-brand-800)}
+.iconcell b{display:block;font-size:.9375rem}
+.iconcell span{color:var(--cr-color-text-2)}
+
+.spec{display:grid;gap:var(--cr-space-2);font-size:.9375rem}
+.spec li{display:flex;gap:var(--cr-space-2)}
+.spec li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--cr-color-brand-600);margin-top:.6em}
+.ok{color:#0F4228;font-weight:700}
+
+/* mock devices */
+.phone{width:min(100%,380px);margin:0 auto;background:var(--cr-color-page);border:10px solid #1B2B3B;border-radius:36px;overflow:hidden;box-shadow:var(--cr-shadow-2)}
+.phone__bar{background:var(--cr-color-brand-900);color:#fff;padding:var(--cr-space-4)}
+.phone__bar h4{font-size:1.25rem;line-height:1.75rem;font-weight:700}
+.phone__bar small{color:#D6E4F0;font-size:.875rem}
+.phone__body{padding:var(--cr-space-4);display:grid;gap:var(--cr-space-4)}
+.phone__dock{position:sticky;bottom:0;background:var(--cr-color-surface);border-top:1px solid var(--cr-color-border);padding:var(--cr-space-3) var(--cr-space-4) var(--cr-space-5)}
+.desk{border:1px solid var(--cr-color-border-strong);border-radius:var(--cr-radius-lg);overflow:hidden;background:var(--cr-color-page);box-shadow:var(--cr-shadow-2)}
+.desk__bar{background:var(--cr-color-brand-900);color:#fff;padding:var(--cr-space-3) var(--cr-space-5);display:flex;align-items:center;gap:var(--cr-space-3);font-weight:700}
+.desk__cols{display:grid}
+.desk__list,.desk__detail{padding:var(--cr-space-5);display:grid;gap:var(--cr-space-4);align-content:start}
+.desk__list{background:var(--cr-color-surface-2)}
+@media (min-width:840px){.desk__cols{grid-template-columns:minmax(300px,380px) 1fr}.desk__list{border-right:1px solid var(--cr-color-border)}}
+.detail-head{display:flex;flex-wrap:wrap;gap:var(--cr-space-3);align-items:center;justify-content:space-between}
+.detail-head h4{font-size:var(--cr-h2-size);line-height:var(--cr-h2-lh)}
+.on-dark{color:#fff}
+.g-foot{border-top:2px solid var(--cr-color-border);padding-top:var(--cr-space-5);color:var(--cr-color-text-2);font-size:.9375rem;display:grid;gap:var(--cr-space-2)}
+
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+<symbol id="i-flag" viewBox="0 0 24 24"><svg class="lucide lucide-flag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><svg class="lucide lucide-wrench" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol>
+<symbol id="i-circle-pause" viewBox="0 0 24 24"><svg class="lucide lucide-circle-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <line x1="10" x2="10" y1="15" y2="9" /> <line x1="14" x2="14" y1="15" y2="9" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><svg class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><svg class="lucide lucide-circle-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-circle-alert" viewBox="0 0 24 24"><svg class="lucide lucide-circle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24"><svg class="lucide lucide-circle-help" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><svg class="lucide lucide-list" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-circle-dot" viewBox="0 0 24 24"><svg class="lucide lucide-circle-dot" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="1" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-check-check" viewBox="0 0 24 24"><svg class="lucide lucide-check-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 7 17l-5-5" /> <path d="m22 10-7.5 7.5L13 16" /></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><svg class="lucide lucide-school" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M18 4.933V21" /> <path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6" /> <path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11" /> <path d="M6 4.933V21" /> <circle cx="12" cy="9" r="2" /></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><svg class="lucide lucide-truck" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><svg class="lucide lucide-briefcase" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-warehouse" viewBox="0 0 24 24"><svg class="lucide lucide-warehouse" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /> <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /> <path d="M6 13h12" /> <path d="M6 17h12" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><svg class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><svg class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><svg class="lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><svg class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><svg class="lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+<symbol id="i-loader-circle" viewBox="0 0 24 24"><svg class="lucide lucide-loader-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 12a9 9 0 1 1-6.219-8.56" /></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24"><svg class="lucide lucide-headphones" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24"><svg class="lucide lucide-ear" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><svg class="lucide lucide-mic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><svg class="lucide lucide-inbox" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><svg class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24"><svg class="lucide lucide-user-round" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="i-building-2" viewBox="0 0 24 24"><svg class="lucide lucide-building-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
+<symbol id="i-navigation" viewBox="0 0 24 24"><svg class="lucide lucide-navigation" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /></symbol>
+<symbol id="i-image-off" viewBox="0 0 24 24"><svg class="lucide lucide-image-off" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="2" x2="22" y1="2" y2="22" /> <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" /> <line x1="13.5" x2="6" y1="13.5" y2="21" /> <line x1="18" x2="21" y1="12" y2="15" /> <path d="M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" /> <path d="M21 15V5a2 2 0 0 0-2-2H9" /></symbol>
+<symbol id="i-map-pin-off" viewBox="0 0 24 24"><svg class="lucide lucide-map-pin-off" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.75 7.09a3 3 0 0 1 2.16 2.16" /> <path d="M17.072 17.072c-1.634 2.17-3.527 3.912-4.471 4.727a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 1.432-4.568" /> <path d="m2 2 20 20" /> <path d="M8.475 2.818A8 8 0 0 1 20 10c0 1.183-.31 2.377-.81 3.533" /> <path d="M9.13 9.13a3 3 0 0 0 3.74 3.74" /></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><svg class="lucide lucide-camera" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="g-header on-dark"><div class="g-header__in">
+  <div class="g-brand"><span class="g-mark" aria-hidden="true"><svg class="cr-icon cr-icon--lg" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></span><div>Class Ready design system<small>v0.1 · prototype style guide</small></div></div>
+  <span class="g-pill">Independent portfolio project · all data synthetic</span></div></header>
+<div class="g-shell">
+<nav class="g-nav" aria-label="Sections"><ul>
+<li><a href="#principles">Principles</a></li><li><a href="#color">Colour</a></li><li><a href="#type">Typography</a></li><li><a href="#layout">Spacing and layout</a></li>
+<li><a href="#touch">Touch targets</a></li><li><a href="#icons">Icons</a></li><li><a href="#components">Components</a></li><li><a href="#patterns">Layouts</a></li>
+<li><a href="#motion">Motion</a></li><li><a href="#a11y">Accessibility</a></li><li><a href="#open">Open decisions</a></li></ul></nav>
+<main id="main" class="g-main" tabindex="-1">
+
+<section class="g-sec" aria-labelledby="h-intro">
+<h1 id="h-intro">Calm tools for people on the move</h1>
+<p class="g-lead">Class Ready helps the person who manages a district’s assistive listening devices see, at a glance, whether a student has a working device at school. This system makes that status readable in two seconds, on a phone at a curb or a desktop between meetings.</p>
+<div class="g-grid g-grid--2">
+<div class="g-panel"><h2 class="ph">Who it is for</h2><p>The primary user in <code>VISION.md</code> is the <b>educational audiologist</b> who oversees the district’s devices. Staff and students report issues and confirm a device works. Users are roughly 23–50, often moving between school buildings, and may glance at the app in a parked car. The system is role-neutral; it applies to every view.</p></div>
+<div class="g-panel"><h2 class="ph">A note on cars</h2><p>The design supports <b>glances when stopped or parked, or by a passenger</b>: large type, short words, no reliance on small controls. It does not ask anyone to operate the app while driving, and it makes no claim about driving-safety compliance.</p></div></div>
+<div class="g-note g-note--prov"><b>Status of this document.</b> Prototype-level, v0.1. Colour contrast is computed. Keyboard focus, reflow, text spacing and automated accessibility checks were run in a browser. It has <b>not</b> been tested with screen readers or with real users. State wording marked <span class="g-tag">PROVISIONAL</span> depends on open Phase 4 decisions.</div>
+</section>
+
+<section class="g-sec" id="principles" aria-labelledby="h-prin"><h2 id="h-prin">Design principles</h2>
+<p class="g-lead">Staff managing a broken device are already stretched. The interface should lower effort, not add to it.</p>
+<div class="g-grid g-grid--3"><div class="g-panel g-principle"><span class="n" aria-hidden="true">1</span><h3 class="ph">Calm, not alarming</h3><p>Even a failed device check is stated plainly. Rose is muted rather than saturated red. No flashing, no exclamation marks, no all-caps shouting.</p></div><div class="g-panel g-principle"><span class="n" aria-hidden="true">2</span><h3 class="ph">Pending never looks like working</h3><p>Green is reserved for “Confirmed working.” Anything awaiting a receiver’s check is amber with a dashed edge and the words “check pending.” This follows the rule that an issued loaner is never shown as working.</p></div><div class="g-panel g-principle"><span class="n" aria-hidden="true">3</span><h3 class="ph">Readable in two seconds</h3><p>Status comes first, in words, at 14px bold minimum (16px for the key status on a detail screen). One fact per line. The most important line sits in the top third of a card.</p></div><div class="g-panel g-principle"><span class="n" aria-hidden="true">4</span><h3 class="ph">One thumb, big targets</h3><p>Every interactive element is at least 44×44px; primary actions are 48px and sit in the lower half of mobile screens, with 8px between neighbours.</p></div><div class="g-panel g-principle"><span class="n" aria-hidden="true">5</span><h3 class="ph">Never colour alone</h3><p>Each state is a word, an icon, a border style, and a colour. A greyscale screenshot should still be fully legible.</p></div><div class="g-panel g-principle"><span class="n" aria-hidden="true">6</span><h3 class="ph">Plain words</h3><p>Sentence case, short phrases, the vocabulary already used in the repository (Reported, Repairing, Confirmed working). No internal jargon.</p></div></div></section>
+
+<section class="g-sec" id="color" aria-labelledby="h-color"><h2 id="h-color">Colour</h2>
+<p class="g-lead">A quiet slate-and-blue base, with one hue per device state. Status colours are deliberately muted: tinted backgrounds, dark text, a mid-tone border. No saturated reds. The ratio on each neutral and brand swatch is its contrast with the “Aa” text shown on it.</p>
+<h3>Neutral</h3><div class="g-grid g-grid--4"><div class="sw"><div class="sw__chip" style="background:#F5F7FA;color:#101C28"><span>Aa</span><span>16.1:1</span></div>
+<div class="sw__meta"><b>Page</b><code>--cr-color-page</code><code>#F5F7FA</code><span>App background</span></div></div><div class="sw"><div class="sw__chip" style="background:#FFFFFF;color:#101C28"><span>Aa</span><span>17.2:1</span></div>
+<div class="sw__meta"><b>Surface</b><code>--cr-color-surface</code><code>#FFFFFF</code><span>Cards, inputs</span></div></div><div class="sw"><div class="sw__chip" style="background:#EDF1F5;color:#101C28"><span>Aa</span><span>15.2:1</span></div>
+<div class="sw__meta"><b>Surface 2</b><code>--cr-color-surface-2</code><code>#EDF1F5</code><span>Tinted panels</span></div></div><div class="sw"><div class="sw__chip" style="background:#CBD5DF;color:#101C28"><span>Aa</span><span>11.6:1</span></div>
+<div class="sw__meta"><b>Border</b><code>--cr-color-border</code><code>#CBD5DF</code><span>Decorative dividers only</span></div></div><div class="sw"><div class="sw__chip" style="background:#66768A;color:#FFFFFF"><span>Aa</span><span>4.6:1</span></div>
+<div class="sw__meta"><b>Border strong</b><code>--cr-color-border-strong</code><code>#66768A</code><span>Controls (≥3:1)</span></div></div><div class="sw"><div class="sw__chip" style="background:#101C28;color:#FFFFFF"><span>Aa</span><span>17.2:1</span></div>
+<div class="sw__meta"><b>Text</b><code>--cr-color-text</code><code>#101C28</code><span>Primary text</span></div></div><div class="sw"><div class="sw__chip" style="background:#334354;color:#FFFFFF"><span>Aa</span><span>10.1:1</span></div>
+<div class="sw__meta"><b>Text 2</b><code>--cr-color-text-2</code><code>#334354</code><span>Supporting text</span></div></div><div class="sw"><div class="sw__chip" style="background:#415164;color:#FFFFFF"><span>Aa</span><span>8.1:1</span></div>
+<div class="sw__meta"><b>Text 3</b><code>--cr-color-text-3</code><code>#415164</code><span>Captions (still ≥7:1)</span></div></div></div>
+<h3>Brand</h3><p>A deep, restrained blue in the register of familiar education admin tools. It is a neutral placeholder, not derived from any company’s branding.</p><div class="g-grid g-grid--3"><div class="sw"><div class="sw__chip" style="background:#E6F0F8;color:#101C28"><span>Aa</span><span>14.9:1</span></div>
+<div class="sw__meta"><b>Brand 50</b><code>--cr-color-brand-50</code><code>#E6F0F8</code><span>Tint, notes</span></div></div><div class="sw"><div class="sw__chip" style="background:#CFE2F1;color:#101C28"><span>Aa</span><span>13.0:1</span></div>
+<div class="sw__meta"><b>Brand 100</b><code>--cr-color-brand-100</code><code>#CFE2F1</code><span>Pressed tint</span></div></div><div class="sw"><div class="sw__chip" style="background:#1A5B8A;color:#FFFFFF"><span>Aa</span><span>7.2:1</span></div>
+<div class="sw__meta"><b>Brand 600</b><code>--cr-color-brand-600</code><code>#1A5B8A</code><span>Primary action</span></div></div><div class="sw"><div class="sw__chip" style="background:#134B74;color:#FFFFFF"><span>Aa</span><span>9.2:1</span></div>
+<div class="sw__meta"><b>Brand 700</b><code>--cr-color-brand-700</code><code>#134B74</code><span>Hover, links</span></div></div><div class="sw"><div class="sw__chip" style="background:#0E3A5C;color:#FFFFFF"><span>Aa</span><span>11.8:1</span></div>
+<div class="sw__meta"><b>Brand 800</b><code>--cr-color-brand-800</code><code>#0E3A5C</code><span>Pressed, focus ring</span></div></div><div class="sw"><div class="sw__chip" style="background:#0A2A43;color:#FFFFFF"><span>Aa</span><span>14.7:1</span></div>
+<div class="sw__meta"><b>Brand 900</b><code>--cr-color-brand-900</code><code>#0A2A43</code><span>App bar</span></div></div></div>
+<h3>Status</h3><div class="g-grid g-grid--3"><div class="sw"><div class="sw__chip" style="background:#E7ECF2;color:#1F3347;border-bottom:3px solid #52667D"><span>Reported</span></div>
+<div class="sw__meta"><b>Reported</b>
+<span>Text <code>#1F3347</code> on <code>#E7ECF2</code>: <b>10.9:1</b> <span class="lvl">AAA</span></span>
+<span>Border/icon edge <code>#52667D</code> on white: <b>5.9:1</b> <span class="lvl lvl--aa">AA UI</span></span></div></div><div class="sw"><div class="sw__chip" style="background:#E1EDFA;color:#0F3C6E;border-bottom:3px solid #3A78BB"><span>Repairing</span></div>
+<div class="sw__meta"><b>Repairing</b>
+<span>Text <code>#0F3C6E</code> on <code>#E1EDFA</code>: <b>9.4:1</b> <span class="lvl">AAA</span></span>
+<span>Border/icon edge <code>#3A78BB</code> on white: <b>4.6:1</b> <span class="lvl lvl--aa">AA UI</span></span></div></div><div class="sw"><div class="sw__chip" style="background:#EDE7F9;color:#3E2476;border-bottom:3px solid #7455B8"><span>Waiting</span></div>
+<div class="sw__meta"><b>Waiting</b>
+<span>Text <code>#3E2476</code> on <code>#EDE7F9</code>: <b>10.1:1</b> <span class="lvl">AAA</span></span>
+<span>Border/icon edge <code>#7455B8</code> on white: <b>5.6:1</b> <span class="lvl lvl--aa">AA UI</span></span></div></div><div class="sw"><div class="sw__chip" style="background:#FCEFC9;color:#5A3500;border-bottom:3px dashed #A8740C"><span>Check pending</span></div>
+<div class="sw__meta"><b>Check pending</b>
+<span>Text <code>#5A3500</code> on <code>#FCEFC9</code>: <b>9.4:1</b> <span class="lvl">AAA</span></span>
+<span>Border/icon edge <code>#A8740C</code> on white: <b>4.1:1</b> <span class="lvl lvl--aa">AA UI</span></span></div></div><div class="sw"><div class="sw__chip" style="background:#E0F2E8;color:#0F4228;border-bottom:3px solid #2F8658"><span>Confirmed working</span></div>
+<div class="sw__meta"><b>Confirmed working</b>
+<span>Text <code>#0F4228</code> on <code>#E0F2E8</code>: <b>9.9:1</b> <span class="lvl">AAA</span></span>
+<span>Border/icon edge <code>#2F8658</code> on white: <b>4.5:1</b> <span class="lvl lvl--aa">AA UI</span></span></div></div><div class="sw"><div class="sw__chip" style="background:#FBE6E3;color:#76201A;border-bottom:3px solid #B84A41"><span>Check failed</span></div>
+<div class="sw__meta"><b>Check failed</b>
+<span>Text <code>#76201A</code> on <code>#FBE6E3</code>: <b>8.8:1</b> <span class="lvl">AAA</span></span>
+<span>Border/icon edge <code>#B84A41</code> on white: <b>5.1:1</b> <span class="lvl lvl--aa">AA UI</span></span></div></div><div class="sw"><div class="sw__chip" style="background:#F1F3F6;color:#2F3E50;border-bottom:3px dashed #66768A"><span>Compatibility unknown</span></div>
+<div class="sw__meta"><b>Compatibility unknown</b>
+<span>Text <code>#2F3E50</code> on <code>#F1F3F6</code>: <b>9.8:1</b> <span class="lvl">AAA</span></span>
+<span>Border/icon edge <code>#66768A</code> on white: <b>4.6:1</b> <span class="lvl lvl--aa">AA UI</span></span></div></div></div>
+<div class="tbl-wrap" role="region" aria-label="Status meanings" tabindex="0"><table><caption>What each status means and how it is drawn</caption><thead><tr><th scope="col">Badge</th><th scope="col">Border</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row"><span class="cr-badge cr-badge--reported"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-flag"/></svg>Reported</span></th><td>Solid</td><td>Staff or the student reported the problem; the original device is not yet being worked on.</td></tr><tr><th scope="row"><span class="cr-badge cr-badge--repairing"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Repairing</span></th><td>Solid</td><td>The owner is troubleshooting or repairing the original device.</td></tr><tr><th scope="row"><span class="cr-badge cr-badge--waiting"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-pause"/></svg>Waiting</span></th><td>Solid</td><td>A device the owner has received, with no work started yet. Shown apart from repair time.</td></tr><tr><th scope="row"><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Check pending</span></th><td>Dashed</td><td>A device was handed over and the receiver has not yet confirmed it works. Never shown as working.</td></tr><tr><th scope="row"><span class="cr-badge cr-badge--confirmed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Confirmed working</span></th><td>Solid</td><td>The receiver&#x27;s device check passed. The only state that uses green.</td></tr><tr><th scope="row"><span class="cr-badge cr-badge--failed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg>Check failed</span></th><td>Solid</td><td>The receiver&#x27;s device check did not pass. The issue stays open.</td></tr><tr><th scope="row"><span class="cr-badge cr-badge--unknown"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-help"/></svg>Compatibility unknown</span></th><td>Dashed</td><td>It is not known whether the loaner works with the student&#x27;s devices.</td></tr><tr><th scope="row"><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-list"/></svg>Queued</span> <span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span> <span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-check-check"/></svg>Done</span></th><td>Solid, neutral</td><td>The issue’s workflow state. Neutral on purpose: colour is reserved for whether a device works, so a “Done” issue never reads as a green “working” device.</td></tr></tbody></table></div>
+<div class="g-note"><b>Solid means confirmed. Dashed means not yet confirmed.</b> “Check pending” and “Compatibility unknown” both use a dashed edge so uncertainty has its own visual signature, independent of hue.</div>
+<h3>Contrast verification</h3><div class="tbl-wrap" role="region" aria-label="Contrast table" tabindex="0"><table><caption>Computed with the WCAG 2.1 relative-luminance formula</caption>
+<thead><tr><th scope="col">Pairing</th><th scope="col">Colours</th><th scope="col">Ratio</th><th scope="col">Target</th><th scope="col">Used for</th></tr></thead><tbody><tr><th scope="row">Primary text</th><td><code>#101C28</code> on <code>#FFFFFF</code></td><td class="num">17.23:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Body, titles</td></tr><tr><th scope="row">Primary text</th><td><code>#101C28</code> on <code>#F5F7FA</code></td><td class="num">16.05:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Body on page background</td></tr><tr><th scope="row">Secondary text</th><td><code>#334354</code> on <code>#FFFFFF</code></td><td class="num">10.14:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Supporting copy, ages</td></tr><tr><th scope="row">Tertiary text</th><td><code>#415164</code> on <code>#F5F7FA</code></td><td class="num">7.57:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Field captions, footers (lowest-contrast text allowed)</td></tr><tr><th scope="row">Tertiary text</th><td><code>#415164</code> on <code>#EDF1F5</code></td><td class="num">7.16:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Captions on tinted panels</td></tr><tr><th scope="row">Link / brand text</th><td><code>#134B74</code> on <code>#FFFFFF</code></td><td class="num">9.19:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Links, tertiary buttons</td></tr><tr><th scope="row">White on brand-600</th><td><code>#FFFFFF</code> on <code>#1A5B8A</code></td><td class="num">7.22:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Primary button, default</td></tr><tr><th scope="row">White on brand-700</th><td><code>#FFFFFF</code> on <code>#134B74</code></td><td class="num">9.19:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Primary button, hover</td></tr><tr><th scope="row">White on brand-800</th><td><code>#FFFFFF</code> on <code>#0E3A5C</code></td><td class="num">11.81:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Primary button, pressed</td></tr><tr><th scope="row">Brand-800 on brand-50</th><td><code>#0E3A5C</code> on <code>#E6F0F8</code></td><td class="num">10.22:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>Secondary button hover, notes</td></tr><tr><th scope="row">White on brand-900</th><td><code>#FFFFFF</code> on <code>#0A2A43</code></td><td class="num">14.74:1</td><td class="num">7:1 <span class="lvl">AAA</span></td><td>App bar text</td></tr><tr><th scope="row">Input / control border</th><td><code>#66768A</code> on <code>#FFFFFF</code></td><td class="num">4.64:1</td><td class="num">3:1 <span class="lvl lvl--aa">AA UI</span></td><td>Non-text contrast (1.4.11)</td></tr><tr><th scope="row">Focus ring</th><td><code>#0E3A5C</code> on <code>#FFFFFF</code></td><td class="num">11.81:1</td><td class="num">3:1 <span class="lvl lvl--aa">AA UI</span></td><td>Non-text contrast (1.4.11)</td></tr><tr><th scope="row">Focus ring</th><td><code>#0E3A5C</code> on <code>#F5F7FA</code></td><td class="num">11.00:1</td><td class="num">3:1 <span class="lvl lvl--aa">AA UI</span></td><td>On page background</td></tr></tbody></table></div></section>
+
+<section class="g-sec" id="type" aria-labelledby="h-type"><h2 id="h-type">Typography</h2>
+<p class="g-lead">System fonts for a familiar, fast-loading look on every device. Mobile sizes run a step larger than desktop where it aids glanceability.</p>
+<div class="g-grid g-grid--2"><div class="g-panel"><h3 class="ph">Font stack</h3><p><code>system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif</code></p><p>IDs use <code class="cr-mono">ui-monospace</code> sparingly.</p></div>
+<div class="g-panel"><h3 class="ph">Rules</h3><ul class="spec"><li>Size in <code>rem</code>; never lock text size or disable zoom.</li><li>16px minimum for reading text; 14px absolute minimum (captions, badges) and never regular weight below 14.</li><li>Line length 45–72 characters; left aligned, never justified.</li><li>Sentence case. No all-caps except short field labels (≤3 words).</li><li>Body line height ≥1.4; layouts survive 1.5 line height, 2× paragraph spacing, 0.12em letter spacing, 0.16em word spacing.</li></ul></div></div>
+<div class="tbl-wrap" role="region" aria-label="Type scale table" tabindex="0"><table><caption>Size / line height in px at the default 16px root. Specified in rem so user text scaling is respected.</caption>
+<thead><tr><th scope="col">Style</th><th scope="col">Mobile</th><th scope="col">Desktop ≥840px</th><th scope="col">Weight</th><th scope="col">Use</th></tr></thead><tbody><tr><th scope="row">display</th><td class="num">30/38</td><td class="num">40/48</td><td class="num">700</td><td>Page title on a landing or summary screen</td></tr><tr><th scope="row">h1</th><td class="num">26/34</td><td class="num">32/40</td><td class="num">700</td><td>Screen title</td></tr><tr><th scope="row">h2</th><td class="num">22/30</td><td class="num">24/32</td><td class="num">700</td><td>Section title</td></tr><tr><th scope="row">h3</th><td class="num">19/26</td><td class="num">20/28</td><td class="num">700</td><td>Card title, issue ID</td></tr><tr><th scope="row">body-lg</th><td class="num">18/28</td><td class="num">18/28</td><td class="num">400</td><td>Introductions, empty-state copy</td></tr><tr><th scope="row">body</th><td class="num">17/26</td><td class="num">16/24</td><td class="num">400</td><td>Default reading text</td></tr><tr><th scope="row">label</th><td class="num">16/24</td><td class="num">16/24</td><td class="num">600</td><td>Buttons, form labels, tabs</td></tr><tr><th scope="row">status</th><td class="num">14/20</td><td class="num">14/20</td><td class="num">700</td><td>Status badge (medium). Large badge is 16/24</td></tr><tr><th scope="row">caption</th><td class="num">14/20</td><td class="num">14/20</td><td class="num">500</td><td>Meta text, ages, field captions. Nothing smaller than 14</td></tr></tbody></table></div>
+<h3>Specimens</h3><div class="g-grid"><div class="g-panel"><span class="g-label">display · 30/38 mobile · 40/48 desktop · 700</span>
+<p style="margin-top:8px;font-size:1.875rem;line-height:2.375rem;font-weight:700;max-width:none">Open issues</p></div><div class="g-panel"><span class="g-label">h1 · 26/34 mobile · 32/40 desktop · 700</span>
+<p style="margin-top:8px;font-size:1.625rem;line-height:2.125rem;font-weight:700;max-width:none">Issue A-104</p></div><div class="g-panel"><span class="g-label">h2 · 22/30 mobile · 24/32 desktop · 700</span>
+<p style="margin-top:8px;font-size:1.375rem;line-height:1.875rem;font-weight:700;max-width:none">Original device</p></div><div class="g-panel"><span class="g-label">h3 · 19/26 mobile · 20/28 desktop · 700</span>
+<p style="margin-top:8px;font-size:1.1875rem;line-height:1.625rem;font-weight:700;max-width:none">Issue A-104</p></div><div class="g-panel"><span class="g-label">body-lg · 18/28 mobile · 18/28 desktop · 400</span>
+<p style="margin-top:8px;font-size:1.125rem;line-height:1.75rem;font-weight:400;max-width:none">The loaner is covering while the original is repaired.</p></div><div class="g-panel"><span class="g-label">body · 17/26 mobile · 16/24 desktop · 400</span>
+<p style="margin-top:8px;font-size:1.0625rem;line-height:1.625rem;font-weight:400;max-width:none">The loaner was issued to the school. Staff have not yet confirmed that it works.</p></div><div class="g-panel"><span class="g-label">label · 16/24 mobile · 16/24 desktop · 600</span>
+<p style="margin-top:8px;font-size:1rem;line-height:1.5rem;font-weight:600;max-width:none">Mark returned</p></div><div class="g-panel"><span class="g-label">status · 14/20 mobile · 14/20 desktop · 700</span>
+<p style="margin-top:8px;font-size:0.875rem;line-height:1.25rem;font-weight:700;max-width:none">Issued, check pending</p></div><div class="g-panel"><span class="g-label">caption · 14/20 mobile · 14/20 desktop · 500</span>
+<p style="margin-top:8px;font-size:0.875rem;line-height:1.25rem;font-weight:500;max-width:none">Open 6 days · School 3</p></div></div></section>
+
+<section class="g-sec" id="layout" aria-labelledby="h-layout"><h2 id="h-layout">Spacing and layout</h2>
+<p class="g-lead">Mobile first. A 4px base unit, a 4/8/12-column grid, and a single-column reflow that holds at 320px.</p>
+<div class="g-grid g-grid--2"><div class="g-panel"><h3 class="ph">Spacing scale</h3><div class="sp"><code>space-1</code><i style="width:8px"></i><span>4px</span></div><div class="sp"><code>space-2</code><i style="width:16px"></i><span>8px</span></div><div class="sp"><code>space-3</code><i style="width:24px"></i><span>12px</span></div><div class="sp"><code>space-4</code><i style="width:32px"></i><span>16px</span></div><div class="sp"><code>space-5</code><i style="width:40px"></i><span>20px</span></div><div class="sp"><code>space-6</code><i style="width:48px"></i><span>24px</span></div><div class="sp"><code>space-7</code><i style="width:56px"></i><span>28px</span></div><div class="sp"><code>space-8</code><i style="width:64px"></i><span>32px</span></div><div class="sp"><code>space-9</code><i style="width:96px"></i><span>48px</span></div><div class="sp"><code>space-10</code><i style="width:128px"></i><span>64px</span></div></div>
+<div class="g-panel"><h3 class="ph">Breakpoints and grid</h3><div class="tbl-wrap" style="border:0" role="region" aria-label="Breakpoints table" tabindex="0"><table><thead><tr><th scope="col">Name</th><th scope="col">From</th><th scope="col">Columns</th><th scope="col">Margin / gutter</th></tr></thead><tbody>
+<tr><th scope="row">Mobile</th><td class="num">320px</td><td class="num">4</td><td class="num">16 / 16</td></tr>
+<tr><th scope="row">sm</th><td class="num">600px</td><td class="num">8</td><td class="num">24 / 24</td></tr>
+<tr><th scope="row">md</th><td class="num">840px</td><td class="num">12</td><td class="num">24 / 24</td></tr>
+<tr><th scope="row">lg</th><td class="num">1200px</td><td class="num">12</td><td class="num">32 / 24</td></tr></tbody></table></div>
+<p style="margin-top:12px">Content max width 1200px. Reading text max 72ch. At md and up, list and detail sit side by side.</p></div></div>
+<div class="g-grid g-grid--3"><div class="g-panel"><h3 class="ph">Radius</h3><p>6 (chips, code) · 10 (buttons, alerts) · 14 (cards) · pill (badges).</p></div>
+<div class="g-panel"><h3 class="ph">Elevation</h3><p>Two levels only. Cards use a 1px border plus a faint shadow; hover raises one level. Borders carry structure, so shadows may be invisible in bright light.</p></div>
+<div class="g-panel"><h3 class="ph">Thumb zone</h3><p>On phones, put the primary action in the lower half of the screen, in a docked bar. Top-of-screen is for reading, not tapping.</p></div></div></section>
+
+<section class="g-sec" id="touch" aria-labelledby="h-touch"><h2 id="h-touch">Touch targets</h2>
+<p class="g-lead">No control is smaller than 44×44px. Gaps are at least 8px so a bumpy ride does not cause a mistap.</p>
+<div class="g-panel"><div class="ruler">
+<figure><div class="box" style="width:24px;height:24px"></div><figcaption>24px — not used for any control (WCAG 2.2 AA floor, below our standard)</figcaption></figure>
+<figure><div class="box" style="width:44px;height:44px">44</div><figcaption>44×44 — minimum for every control (WCAG 2.1 SC 2.5.5)</figcaption></figure>
+<figure><div class="box" style="width:48px;height:48px">48</div><figcaption>48px tall — primary actions and card rows on mobile</figcaption></figure>
+<figure><div class="box" style="width:72px;height:56px">≥56</div><figcaption>Optional for the single most important action on a screen</figcaption></figure></div></div>
+<ul class="spec"><li>Whole cards are targets, not just their titles.</li><li>Icon-only buttons are not used; icons always travel with a visible label.</li><li>Small text links (≥44px high) get padding or are set in a tertiary button.</li><li>Avoid gestures (swipe, long-press, pinch) as the only way to do something.</li></ul></section>
+
+<section class="g-sec" id="icons" aria-labelledby="h-icons"><h2 id="h-icons">Icons</h2>
+<p class="g-lead">Lucide (ISC licence): a consistent 24px, 2px-stroke line set, inlined as SVG so it needs no network request and inherits text colour.</p>
+<div class="g-grid g-grid--4"><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-flag"/></svg><div><b>Reported</b><span>Original device</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><div><b>Repairing</b><span>Original device</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-pause"/></svg><div><b>Waiting</b><span>Received, not started</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div><b>Check pending</b><span>Issued or returned</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg><div><b>Confirmed working</b><span>Receiver’s check passed</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg><div><b>Check failed</b><span>Needs attention, calmly</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-help"/></svg><div><b>Unknown</b><span>Compatibility</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-list"/></svg><div><b>Queued</b><span>Issue</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg><div><b>In progress</b><span>Issue</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-check-check"/></svg><div><b>Done</b><span>Issue</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-school"/></svg><div><b>At site</b><span>Location</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-truck"/></svg><div><b>In transit</b><span>Location</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg><div><b>With owner</b><span>Location</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-warehouse"/></svg><div><b>At repair facility</b><span>Location</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg><div><b>Refresh / retry</b><span>Action</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><div><b>New</b><span>Action</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg><div><b>Open</b><span>Navigation</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><div><b>Back</b><span>Navigation</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-info"/></svg><div><b>Information</b><span>Alert</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg><div><b>Product mark</b><span>Placeholder glyph</span></div></div></div>
+<ul class="spec"><li>Always paired with a visible text label. Decorative icons use <code>aria-hidden="true"</code>.</li><li>20px in badges and meta rows (18px in medium badges), 24px in alerts, 32px in empty states.</li><li>Do not use icon shape alone to show a state; the badge word is the source of truth.</li><li>Trade-off: Lucide is a line set, so it reads lighter than filled icons. Heavier 2px strokes and colour compensate.</li></ul></section>
+
+<section class="g-sec" id="components" aria-labelledby="h-comp"><h2 id="h-comp">Components</h2>
+<h3>Status badges</h3><div class="demo"><div class="demo__stage"><div style="display:grid;gap:12px"><div style="display:flex;flex-wrap:wrap;gap:12px"><span class="cr-badge cr-badge--reported"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-flag"/></svg>Reported</span><span class="cr-badge cr-badge--repairing"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Repairing</span><span class="cr-badge cr-badge--waiting"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-pause"/></svg>Waiting</span><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Check pending</span><span class="cr-badge cr-badge--confirmed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Confirmed working</span><span class="cr-badge cr-badge--failed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg>Check failed</span><span class="cr-badge cr-badge--unknown"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-help"/></svg>Compatibility unknown</span></div><div style="display:flex;flex-wrap:wrap;gap:12px"><span class="cr-badge cr-badge--repairing"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Repairing · In-house repair</span><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Issued, check pending</span><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Returned, check pending</span></div><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="cr-badge cr-badge--confirmed cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Confirmed working</span><span class="cr-badge cr-badge--pending cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Issued, check pending</span></div></div></div><p class="demo__cap">Medium (32px tall, 14px/700) for lists; large (40px, 16px/700) for the headline status on a detail screen. Sub-states and “Issued/Returned” qualifiers are written into the label, not shown as separate chips.</p><details><summary>View markup</summary><pre><code>&lt;span class=&quot;cr-badge cr-badge--pending&quot;&gt;
+  &lt;svg class=&quot;cr-icon&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;#i-clock&quot;/&gt;&lt;/svg&gt;Issued, check pending
+&lt;/span&gt;</code></pre></details></div><div class="demo"><div class="demo__stage"><div style="display:flex;flex-wrap:wrap;gap:12px"><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-list"/></svg>Queued</span><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-check-check"/></svg>Done</span></div></div><p class="demo__cap">Issue-track badges are neutral outlines.</p></div>
+<h3>Buttons</h3><div class="demo"><div class="demo__stage"><button class="cr-btn cr-btn--primary" type="button">Device check passed</button><button class="cr-btn cr-btn--secondary" type="button">Device check failed</button><button class="cr-btn cr-btn--tertiary" type="button"><span class="label">View history</span></button><button class="cr-btn cr-btn--primary" type="button"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>New issue</button></div><p class="demo__cap">Primary: one per view. Secondary: equal-importance alternatives, such as the second answer to a device check. Tertiary: low-emphasis. 48px tall by default, 44px minimum (<code>--sm</code>).</p><details><summary>View markup</summary><pre><code>&lt;button class=&quot;cr-btn cr-btn--primary&quot; type=&quot;button&quot;&gt;Device check passed&lt;/button&gt;</code></pre></details></div><div class="demo"><div class="demo__stage"><button class="cr-btn cr-btn--primary" type="button">Default</button><button class="cr-btn cr-btn--primary" type="button" style="background:var(--cr-color-brand-700)">Hover</button><button class="cr-btn cr-btn--primary" type="button" style="outline:3px solid var(--cr-color-focus);outline-offset:2px">Focus</button><button class="cr-btn cr-btn--primary" type="button" style="background:var(--cr-color-brand-800)">Pressed</button><button class="cr-btn cr-btn--primary" type="button" aria-disabled="true">Disabled</button><button class="cr-btn cr-btn--primary" type="button" aria-busy="true"><svg class="cr-icon cr-spin" aria-hidden="true" focusable="false"><use href="#i-loader-circle"/></svg>Saving…</button></div><p class="demo__cap">States are shown statically here. Prefer <code>aria-disabled="true"</code> over <code>disabled</code> where the reason can be explained in text, so the control stays focusable and discoverable. The spinner turns only when the user has not asked for reduced motion.</p></div><div class="demo"><div class="demo__stage demo__stage--col"><div style="width:100%;max-width:420px;display:grid;gap:12px"><div class="cr-alert cr-alert--pending" role="status"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div class="cr-alert__body"><span class="cr-alert__title">Device check pending</span><span>The loaner is not counted as working until the check passes.</span></div></div><button class="cr-btn cr-btn--primary cr-btn--block" type="button">Device check passed</button><button class="cr-btn cr-btn--secondary cr-btn--block" type="button">Device check failed</button></div></div><p class="demo__cap">Pattern: confirming a device check. Both answers are full-width, 48px, 12px apart, and carry equal visual weight apart from fill, so “failed” is not framed as an error or a punishment.</p></div>
+<h3>Issue card and list item</h3><div class="demo"><div class="demo__stage demo__stage--col"><div class="cr-list" style="width:100%;max-width:440px"><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-017 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><a href="#a-104">Neck-worn microphone</a></h3><span class="cr-issue__age">Issue A-104 · Open 6 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--repairing"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Repairing · Off-site repair</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-warehouse"/></svg>At repair facility</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--confirmed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Confirmed working</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-017 · School 3</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>8.4 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-009 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-ear"/></svg><a href="#a-101">Cochlear implant boot</a></h3><span class="cr-issue__age">Issue A-101 · Open 4 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--waiting"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-pause"/></svg>Waiting</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>With owner</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Issued, check pending</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-009 · School 1</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>3.1 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb cr-thumb--empty" role="img" aria-label="No photo of this device"><svg class="cr-icon cr-icon--lg" aria-hidden="true" focusable="false"><use href="#i-image-off"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><a href="#a-107">Neck-worn microphone</a></h3><span class="cr-issue__age">Issue A-107 · Open 1 day</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-list"/></svg>Queued</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--reported"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-flag"/></svg>Reported</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-school"/></svg>At site</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-meta">No loaner issued</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-022 · School 5</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>14.7 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article></div></div><p class="demo__cap">Issue list item with the optional device photo and distance. The whole card is one link (stretched on the title) so the target is the full card. Content follows the repository’s “Open issue” view: issue state, original status, location, loaner status, age.</p><details><summary>View markup</summary><pre><code>&lt;article class=&quot;cr-card cr-issue&quot;&gt;
+  &lt;div class=&quot;cr-issue__head&quot;&gt;
+    &lt;div&gt;
+      &lt;h3 class=&quot;cr-issue__title&quot;&gt;&lt;svg class=&quot;cr-icon&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;&lt;a href=&quot;#a-104&quot;&gt;Neck-worn microphone&lt;/a&gt;&lt;/h3&gt;
+      &lt;span class=&quot;cr-issue__age&quot;&gt;Issue A-104 · Open 6 days&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;span class=&quot;cr-badge cr-badge--issue&quot;&gt;…In progress&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;dl class=&quot;cr-issue__rows&quot;&gt; &lt;dt&gt;Original device&lt;/dt&gt;&lt;dd&gt;…badge…&lt;/dd&gt; &lt;dt&gt;Loaner&lt;/dt&gt;&lt;dd&gt;…badge…&lt;/dd&gt; &lt;/dl&gt;
+&lt;/article&gt;</code></pre></details></div><div class="demo"><div class="demo__stage demo__stage--col"><div class="g-grid g-grid--2" style="width:100%"><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-014 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-ear"/></svg><a href="#a-103">Hearing aid boot</a></h3><span class="cr-issue__age">Issue A-103 · Open 5 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--repairing"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Repairing</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-truck"/></svg>In transit</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--failed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg>Loaner: Check failed</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-014 · School 2</span><span class="cr-issue__end"><span class="cr-dist cr-dist--quiet"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>Finding distance…</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb cr-thumb--empty" role="img" aria-label="No photo of this device"><svg class="cr-icon cr-icon--lg" aria-hidden="true" focusable="false"><use href="#i-image-off"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-ear"/></svg><a href="#a-110">Cochlear implant boot</a></h3><span class="cr-issue__age">Issue A-110 · Open 2 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-list"/></svg>Queued</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--reported"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-flag"/></svg>Reported</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-school"/></svg>At site</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--unknown"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-help"/></svg>Loaner: Compatibility unknown</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-031 · School 4</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>22.0 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-003 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-ear"/></svg><a href="#a-099">Hearing aid boot</a></h3><span class="cr-issue__age">Issue A-099 · Open 9 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Returned, check pending</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-school"/></svg>At site</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--confirmed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Confirmed working</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-003 · School 3</span><span class="cr-issue__end"><span class="cr-dist cr-dist--quiet"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-map-pin-off"/></svg>Distance unavailable</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-011 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><a href="#a-092">Neck-worn microphone</a></h3><span class="cr-issue__age">Issue A-092 · Closed</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-check-check"/></svg>Done</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--confirmed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Confirmed working</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-school"/></svg>At site</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Returned, check pending</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-011 · School 1</span><span class="cr-issue__end"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article></div></div><p class="demo__cap">Variants. Waiting, failed and unknown states appear in the same slots, so the list scans the same way in every case. This set also shows the empty photo tile, distance loading and unavailable, and a Done issue with no distance. Wording for “Check failed” and “Compatibility unknown” is provisional (see Open decisions).</p></div>
+<h3>Device types</h3><p>The card title names the kind of device, because that is what a person scans for. The icon shows the category only (receiver attachment or microphone); the words are the source of truth, so the two boots share an icon.</p><div class="g-grid g-grid--3"><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-ear"/></svg><div><b>Cochlear implant boot</b><span>Receiver attachment</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-ear"/></svg><div><b>Hearing aid boot</b><span>Receiver attachment</span></div></div><div class="iconcell"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><div><b>Neck-worn microphone</b><span>Microphone</span></div></div></div>
+<div class="g-note g-note--prov"><b>Provisional list, from the product owner.</b> “Boot” is read here as the receiver attachment that connects a hearing aid or cochlear processor to a remote microphone; please correct this if wrong. Scope is these three: the neck-worn microphone and the two boots that connect to it. Batteries and chargers are out of scope for now.</div><h3>Device photo and distance</h3><div class="g-grid g-grid--2">
+<div class="g-panel"><h3 class="ph">Device photo <span class="g-tag">PROVISIONAL</span></h3><ul class="spec">
+<li>64×64px square thumbnail, 10px radius, top left of the card; it is part of the card link, not a separate target.</li>
+<li>Purpose: recognise the right device on a shelf or at the front office. It is not status information and never carries colour or badges.</li>
+<li>Alt text names the device: “Photo of device D-017”. If a photo is missing, show the dashed empty tile, labelled “No photo of this device”.</li>
+<li>Crop to the device; photos must not show students, faces, or name labels (product rule to confirm).</li>
+<li>Prototype uses synthetic placeholders only; no real device photos in the repository.</li></ul></div>
+<div class="g-panel"><h3 class="ph">Distance from the owner <span class="g-tag">PROVISIONAL</span></h3><ul class="spec">
+<li>Shown in the card footer as plain text with a navigation icon: “8.4 mi away”, 14px/600, text-2 colour. It is information, not a status, so it never uses a badge or status colour.</li>
+<li>Straight-line distance, labelled “away”. Do not show drive time unless it comes from routing data.</li>
+<li>Hidden on Done issues. Shows “Finding distance…” while loading and “Distance unavailable” when location is off or fails.</li>
+<li>Never the only way to understand the card; it must not move or reorder the list unexpectedly. If a “nearest first” sort is added, make it an explicit choice.</li></ul></div></div><div class="demo"><div class="demo__stage demo__stage--col"><div style="width:100%;max-width:440px;display:grid;gap:12px"><div class="cr-alert cr-alert--info" role="status"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-map-pin-off"/></svg><div class="cr-alert__body"><span class="cr-alert__title">Location is off</span><span>Turn it on to see how far each school is from you.</span></div></div><button class="cr-btn cr-btn--secondary" type="button" style="justify-self:start"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>Turn on location</button><p class="cr-meta" style="max-width:none"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-info"/></svg>Distances are measured from your location at 9:41 AM.</p></div></div><p class="demo__cap">List-level pattern for distance. Permission, staleness and failure are explained once, above the list, with one action. Cards then simply show “Distance unavailable.” Copy is illustrative.</p></div><h3>Three-track summary</h3><div class="demo"><div class="demo__stage demo__stage--col"><div class="cr-tracks">
+<div class="cr-track" role="group" aria-labelledby="t1"><h4 id="t1">ISSUE</h4><span class="cr-badge cr-badge--issue cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span><p>Open 6 days. Done only when a working device is confirmed.</p></div>
+<div class="cr-track" role="group" aria-labelledby="t2"><h4 id="t2">ORIGINAL DEVICE</h4><span class="cr-badge cr-badge--repairing cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Repairing · Off-site repair</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-warehouse"/></svg>At repair facility</span><p>Its location is shown apart from its status.</p></div>
+<div class="cr-track" role="group" aria-labelledby="t3"><h4 id="t3">LOANER</h4><span class="cr-badge cr-badge--pending cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Issued, check pending</span><p>Staff or the student have not confirmed it works yet.</p></div></div></div><p class="demo__cap">“Three tracks” summary for an issue detail screen. Keeps the issue, the original device (status and location), and the loaner visibly separate, as the experience principles require. Illustrative: the screen design is a Phase 3/4 decision.</p></div>
+<h3>Alerts</h3><div class="demo"><div class="demo__stage demo__stage--col"><div style="display:grid;gap:12px;width:100%;max-width:560px"><div class="cr-alert cr-alert--info" role="status"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-info"/></svg><div class="cr-alert__body"><span class="cr-alert__title">Repair in progress</span><span>The original device is at the repair facility.</span></div></div><div class="cr-alert cr-alert--pending" role="status"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div class="cr-alert__body"><span class="cr-alert__title">Device check pending</span><span>Waiting for staff or the student to confirm the loaner works.</span></div></div><div class="cr-alert cr-alert--failed" role="status"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg><div class="cr-alert__body"><span class="cr-alert__title">Device check failed</span><span>The issue stays open. Next steps depend on whether this device was working before.</span></div></div><div class="cr-alert cr-alert--success" role="status"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg><div class="cr-alert__body"><span class="cr-alert__title">Confirmed working</span><span>The original device passed its check at the school.</span></div></div></div></div><p class="demo__cap">Inline alerts. Use <code>role="status"</code> (polite) rather than <code>role="alert"</code> unless the person must stop what they are doing; a calm tool should not interrupt a screen reader. Copy is illustrative.</p></div>
+<h3>Empty, loading and failure states</h3><div class="demo"><div class="demo__stage"><div class="cr-card" style="width:100%;max-width:440px"><div class="cr-empty"><div class="cr-empty__icon"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg></div><h3>No open issues</h3><p>When staff report a device problem, it will appear here.</p></div></div></div><p class="demo__cap">Empty state: an owner’s list with no open issues. States what is true, says what will happen, and does not ask for an action. A neutral blue tint is used so “nothing open” is not confused with “confirmed working” green.</p></div><div class="demo"><div class="demo__stage demo__stage--col"><div style="width:100%;max-width:440px;display:grid;gap:12px"><div role="status" class="cr-meta" style="font-size:1rem;font-weight:600"><svg class="cr-icon cr-spin" aria-hidden="true" focusable="false"><use href="#i-loader-circle"/></svg>Loading issues…</div><div class="cr-card"><div class="cr-skel"><i class="w40"></i><i class="pill"></i><i class="w80"></i><i class="w60"></i></div></div><div class="cr-card"><div class="cr-skel"><i class="w40"></i><i class="pill"></i><i class="w80"></i><i class="w60"></i></div></div></div></div><p class="demo__cap">Loading state: skeletons match the card’s shape and do not shimmer. A text status (<code>role="status"</code>) says what is happening. Under reduced motion the spinner is static.</p></div><div class="demo"><div class="demo__stage demo__stage--col"><div style="width:100%;max-width:520px;display:grid;gap:12px"><div class="cr-alert cr-alert--failed" role="status"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-alert"/></svg><div class="cr-alert__body"><span class="cr-alert__title">We couldn’t load the issue list</span><span>Check your connection, then try again.</span></div></div><button class="cr-btn cr-btn--secondary" type="button" style="justify-self:start"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg>Try again</button></div></div><p class="demo__cap">Failure state for loading. Says what happened, what to do, and offers the retry in place. No error codes in the primary message. Copy is illustrative.</p></div></section>
+
+<section class="g-sec" id="patterns" aria-labelledby="h-pat"><h2 id="h-pat">Layouts in context</h2>
+<p class="g-lead">The same components, composed for each breakpoint. These are illustrations of the system, not specified Class Ready screens.</p>
+<h3>Mobile</h3><div class="phone" role="group" aria-label="Illustrative mobile layout">
+<div class="phone__bar"><small>Class Ready</small><h4>Open issues</h4></div>
+<div class="phone__body">
+<nav class="cr-tabs" aria-label="Issue filter"><a href="#open" aria-current="page">Open (3)</a><a href="#done">Done</a></nav>
+<div class="cr-list"><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-017 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><a href="#a-104">Neck-worn microphone</a></h3><span class="cr-issue__age">Issue A-104 · Open 6 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--repairing"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Repairing · Off-site repair</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-warehouse"/></svg>At repair facility</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--confirmed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Confirmed working</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-017 · School 3</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>8.4 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-009 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-ear"/></svg><a href="#a-101">Cochlear implant boot</a></h3><span class="cr-issue__age">Issue A-101 · Open 4 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--waiting"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-pause"/></svg>Waiting</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>With owner</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Issued, check pending</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-009 · School 1</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>3.1 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb cr-thumb--empty" role="img" aria-label="No photo of this device"><svg class="cr-icon cr-icon--lg" aria-hidden="true" focusable="false"><use href="#i-image-off"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><a href="#a-107">Neck-worn microphone</a></h3><span class="cr-issue__age">Issue A-107 · Open 1 day</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-list"/></svg>Queued</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--reported"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-flag"/></svg>Reported</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-school"/></svg>At site</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-meta">No loaner issued</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-022 · School 5</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>14.7 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article></div></div>
+<div class="phone__dock"><button class="cr-btn cr-btn--primary cr-btn--block" type="button"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-refresh-cw"/></svg>Refresh list</button></div></div>
+<h3>Desktop</h3><div class="desk" role="group" aria-label="Illustrative desktop layout"><div class="desk__bar"><span class="g-mark" style="width:28px;height:28px;border-radius:8px"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></span>Class Ready</div>
+<div class="desk__cols"><div class="desk__list"><h4>Open issues</h4><div class="cr-list"><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-017 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><a href="#a-104">Neck-worn microphone</a></h3><span class="cr-issue__age">Issue A-104 · Open 6 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--repairing"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Repairing · Off-site repair</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-warehouse"/></svg>At repair facility</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--confirmed"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg>Confirmed working</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-017 · School 3</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>8.4 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article><article class="cr-card cr-issue">
+  <div class="cr-issue__top"><div class="cr-thumb" role="img" aria-label="Photo of device D-009 (synthetic placeholder)"><svg class="cr-icon cr-icon--xl" aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg></div><div class="cr-issue__head"><div><h3 class="cr-issue__title"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-ear"/></svg><a href="#a-101">Cochlear implant boot</a></h3><span class="cr-issue__age">Issue A-101 · Open 4 days</span></div><span class="cr-badge cr-badge--issue"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div></div>
+  <dl class="cr-issue__rows">
+    <div class="cr-issue__row"><dt>Original device</dt><dd><span class="cr-badge cr-badge--waiting"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-pause"/></svg>Waiting</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>With owner</span></dd></div>
+    <div class="cr-issue__row"><dt>Loaner</dt><dd><span class="cr-badge cr-badge--pending"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Issued, check pending</span></dd></div>
+  </dl>
+  <div class="cr-issue__foot"><span>Device D-009 · School 1</span><span class="cr-issue__end"><span class="cr-dist"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-navigation"/></svg>3.1 mi away</span><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></span></div>
+</article></div></div>
+<div class="desk__detail"><div class="detail-head"><h4>Cochlear implant boot <span class="cr-meta" style="font-size:1rem">Issue A-101</span></h4><span class="cr-badge cr-badge--issue cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span></div>
+<div class="cr-alert cr-alert--pending" role="status"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div class="cr-alert__body"><span class="cr-alert__title">Device check pending</span><span>The loaner is not counted as working until staff or the student confirm the check passed.</span></div></div>
+<div class="cr-tracks">
+<div class="cr-track" role="group" aria-labelledby="d1"><h4 id="d1">ISSUE</h4><span class="cr-badge cr-badge--issue cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-dot"/></svg>In progress</span><p>Open 4 days.</p></div>
+<div class="cr-track" role="group" aria-labelledby="d2"><h4 id="d2">ORIGINAL DEVICE</h4><span class="cr-badge cr-badge--waiting cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-circle-pause"/></svg>Waiting</span><span class="cr-meta"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>With owner</span><p>Received, work not started.</p></div>
+<div class="cr-track" role="group" aria-labelledby="d3"><h4 id="d3">LOANER</h4><span class="cr-badge cr-badge--pending cr-badge--lg"><svg class="cr-icon " aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Issued, check pending</span><p>Awaiting the school’s check.</p></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><button class="cr-btn cr-btn--primary" type="button">Mark repairing</button><button class="cr-btn cr-btn--secondary" type="button">Mark returned</button></div>
+</div></div></div></section>
+
+<section class="g-sec" id="motion" aria-labelledby="h-motion"><h2 id="h-motion">Motion</h2>
+<p class="g-lead">Minimal and purposeful. Motion confirms a change; it never decorates.</p>
+<div class="g-grid g-grid--3">
+<div class="g-panel"><h3 class="ph">Allowed</h3><ul class="spec"><li>Colour, border and shadow transitions of 120–200ms on hover, press and focus.</li><li>A rotating spinner while an action is in progress.</li></ul></div>
+<div class="g-panel"><h3 class="ph">Not allowed</h3><ul class="spec"><li>Autoplay video or animation, looping effects, shimmer, parallax, bounce.</li><li>Anything that flashes.</li><li>Motion as the only signal that something changed.</li></ul></div>
+<div class="g-panel"><h3 class="ph">Tokens</h3><ul class="spec"><li><code>dur-fast</code> 120ms</li><li><code>dur-base</code> 200ms</li><li><code>dur-slow</code> 320ms (reserved)</li><li>easing <code>cubic-bezier(0.2, 0, 0, 1)</code></li></ul></div></div>
+<p>With <code>prefers-reduced-motion: reduce</code>, transitions drop to near zero and the spinner is static; loading is still announced in text.</p></section>
+
+<section class="g-sec" id="a11y" aria-labelledby="h-a11y"><h2 id="h-a11y">Accessibility</h2>
+<p class="g-lead">Target: WCAG 2.1 AA throughout, AAA for text contrast, target size, and status communication where the palette allows.</p>
+<div class="tbl-wrap" role="region" aria-label="WCAG mapping" tabindex="0"><table><caption>How each WCAG 2.1 criterion is addressed, and what has been verified</caption><thead><tr><th scope="col">Criterion</th><th scope="col">Level</th><th scope="col">How the system addresses it</th><th scope="col">Verification</th></tr></thead><tbody><tr><th scope="row">1.4.1 Use of Color</th><td class="num">A</td><td>Every state pairs colour with a word, an icon, and a border style (solid or dashed).</td><td>Checked in a greyscale render: every state remains distinguishable</td></tr><tr><th scope="row">1.4.3 Contrast (Minimum)</th><td class="num">AA</td><td>All text pairings are ≥4.5:1.</td><td>Computed</td></tr><tr><th scope="row">1.4.6 Contrast (Enhanced)</th><td class="num">AAA</td><td>Every text pairing in the palette is ≥7:1, including white on the primary button.</td><td>Computed</td></tr><tr><th scope="row">1.4.11 Non-text Contrast</th><td class="num">AA</td><td>Control borders, status borders and the focus ring are ≥3:1.</td><td>Computed</td></tr><tr><th scope="row">1.4.4 Resize Text · 1.4.10 Reflow</th><td class="num">AA</td><td>Sizes in rem; layouts reflow to a single column at 320px with no horizontal scroll.</td><td>Tested in a browser at 320px</td></tr><tr><th scope="row">1.4.12 Text Spacing</th><td class="num">AA</td><td>No fixed heights on text containers (only min-height).</td><td>Tested with the text-spacing override</td></tr><tr><th scope="row">1.4.13 Content on Hover</th><td class="num">AA</td><td>No hover-only content is used.</td><td>By design</td></tr><tr><th scope="row">2.1.1 Keyboard · 2.4.7 Focus Visible</th><td class="num">A/AA</td><td>3px brand-800 ring with 2px offset on every interactive element; cards show the ring around the whole card.</td><td>Tested (tab order and ring)</td></tr><tr><th scope="row">2.4.1 Bypass Blocks</th><td class="num">A</td><td>Skip link first in the page.</td><td>Tested</td></tr><tr><th scope="row">2.2.2 Pause, Stop, Hide · 2.3.3 Animation from Interactions</th><td class="num">A/AAA</td><td>No autoplay. The only motion is a loading spinner; it stops under reduced motion.</td><td>By design</td></tr><tr><th scope="row">2.5.5 Target Size</th><td class="num">AAA</td><td>44×44px minimum, 8px spacing between targets.</td><td>Measured in a browser (inline links in running text are exempt)</td></tr><tr><th scope="row">1.3.1 Info and Relationships</th><td class="num">A</td><td>Issue rows are definition lists; tracks are labelled sections; tables have captions and scoped headers.</td><td>Checked with axe-core</td></tr><tr><th scope="row">4.1.3 Status Messages</th><td class="num">AA</td><td>Alerts and loading text use <code>role="status"</code>.</td><td>By design; screen reader not tested</td></tr><tr><th scope="row">1.3.4 Orientation</th><td class="num">AA</td><td>No orientation lock.</td><td>By design</td></tr></tbody></table></div>
+<div class="g-note g-note--prov"><b>Not yet verified:</b> VoiceOver, TalkBack and NVDA behaviour; real devices in sunlight; users with low vision or colour-vision differences; and the effect on task speed. Treat the table as a design claim until those are done.</div></section>
+
+<section class="g-sec" id="open" aria-labelledby="h-open"><h2 id="h-open">Open decisions</h2>
+<p class="g-lead">Choices this system cannot settle by itself. Each is listed with a recommendation and its trade-off.</p>
+<div class="tbl-wrap" role="region" aria-label="Open decisions table" tabindex="0"><table><thead><tr><th scope="col">Decision</th><th scope="col">Recommendation</th><th scope="col">Trade-off</th></tr></thead><tbody>
+<tr><th scope="row">Wording for “Check failed” and “Compatibility unknown”</th><td>Keep the labels as drafted until Phase 4 settles failure wording.</td><td>Early copy may be reworked; the colour and icon slots will not change.</td></tr>
+<tr><th scope="row">How a boot’s fit with the microphone is shown</th><td>Keep the existing “Compatibility unknown” badge for a loaner whose fit is not confirmed; define the rule in Phase 4.</td><td>A pairing field would be more precise but adds data entry the prototype may not need.</td></tr>
+<tr><th scope="row">Device photo on issue cards</th><td>Keep the slot optional. Decide who captures photos, and a no-students-or-names rule, before building it. Use placeholders in the prototype.</td><td>Helps find the right device quickly, but adds capture, storage and privacy work, and the need is not yet in the research notes.</td></tr>
+<tr><th scope="row">Distance from the owner’s location</th><td>If kept, compute straight-line miles on the device from synthetic school coordinates and store nothing. Ask for location only when the list first needs it.</td><td>Helps route planning, but needs a location permission and school coordinates in the data, and straight-line distance can mislead where roads detour. Drive time needs an outside routing service that receives the location.</td></tr>
+<tr><th scope="row">Waiting threshold (when does waiting get flagged?)</th><td>Show waiting duration as text only; add no escalating colour until a threshold is defined.</td><td>Nothing nudges the owner to act on long waits.</td></tr>
+<tr><th scope="row">Typeface: system stack or Atkinson Hyperlegible</th><td>Keep the system stack for the prototype.</td><td>Atkinson is designed for low vision but adds a font load and a licence and hosting step.</td></tr>
+<tr><th scope="row">Dark theme</th><td>Defer; tokens are semantic, so adding one later is a token swap.</td><td>Evening use and glare in a car may favour it; the build is bigger than the prototype needs.</td></tr>
+<tr><th scope="row">Who can confirm a check, and can the owner override?</th><td>Not a design question. Pending Phase 4.</td><td>It decides which buttons appear for which role.</td></tr></tbody></table></div></section>
+
+<footer class="g-foot"><p><b>Class Ready design system v0.1.</b> Independent portfolio prototype; not an official product of, or integration with, any vendor. All identifiers (issue, device, school) are synthetic.</p>
+<p>Source tokens: <code>design-tokens.json</code> and <code>tokens.css</code> in this folder. Icons: <a href="https://lucide.dev">Lucide</a>, ISC licence.</p></footer>
+</main></div></body></html>

@@ -1,0 +1,536 @@
+{
+  "$description": "Class Ready design tokens v0.1 (prototype). Format follows the W3C Design Tokens draft. Contrast ratios computed with the WCAG 2.1 relative-luminance formula.",
+  "color": {
+    "neutral": {
+      "page": {
+        "$value": "#F5F7FA",
+        "$type": "color"
+      },
+      "surface": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "surface-2": {
+        "$value": "#EDF1F5",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "#CBD5DF",
+        "$type": "color"
+      },
+      "border-strong": {
+        "$value": "#66768A",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "#101C28",
+        "$type": "color",
+        "$description": "17.23:1 on surface"
+      },
+      "text-2": {
+        "$value": "#334354",
+        "$type": "color"
+      },
+      "text-3": {
+        "$value": "#415164",
+        "$type": "color"
+      }
+    },
+    "brand": {
+      "50": {
+        "$value": "#E6F0F8",
+        "$type": "color"
+      },
+      "100": {
+        "$value": "#CFE2F1",
+        "$type": "color"
+      },
+      "600": {
+        "$value": "#1A5B8A",
+        "$type": "color"
+      },
+      "700": {
+        "$value": "#134B74",
+        "$type": "color"
+      },
+      "800": {
+        "$value": "#0E3A5C",
+        "$type": "color"
+      },
+      "900": {
+        "$value": "#0A2A43",
+        "$type": "color"
+      }
+    },
+    "status": {
+      "reported": {
+        "bg": {
+          "$value": "#E7ECF2",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#52667D",
+          "$type": "color",
+          "$description": "5.91:1 on white (non-text, needs 3:1)"
+        },
+        "fg": {
+          "$value": "#1F3347",
+          "$type": "color",
+          "$description": "10.89:1 on its bg (text, AAA needs 7:1)"
+        }
+      },
+      "repairing": {
+        "bg": {
+          "$value": "#E1EDFA",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#3A78BB",
+          "$type": "color",
+          "$description": "4.58:1 on white (non-text, needs 3:1)"
+        },
+        "fg": {
+          "$value": "#0F3C6E",
+          "$type": "color",
+          "$description": "9.35:1 on its bg (text, AAA needs 7:1)"
+        }
+      },
+      "waiting": {
+        "bg": {
+          "$value": "#EDE7F9",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#7455B8",
+          "$type": "color",
+          "$description": "5.62:1 on white (non-text, needs 3:1)"
+        },
+        "fg": {
+          "$value": "#3E2476",
+          "$type": "color",
+          "$description": "10.12:1 on its bg (text, AAA needs 7:1)"
+        }
+      },
+      "pending": {
+        "bg": {
+          "$value": "#FCEFC9",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#A8740C",
+          "$type": "color",
+          "$description": "4.06:1 on white (non-text, needs 3:1)"
+        },
+        "fg": {
+          "$value": "#5A3500",
+          "$type": "color",
+          "$description": "9.43:1 on its bg (text, AAA needs 7:1)"
+        }
+      },
+      "confirmed": {
+        "bg": {
+          "$value": "#E0F2E8",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#2F8658",
+          "$type": "color",
+          "$description": "4.50:1 on white (non-text, needs 3:1)"
+        },
+        "fg": {
+          "$value": "#0F4228",
+          "$type": "color",
+          "$description": "9.85:1 on its bg (text, AAA needs 7:1)"
+        }
+      },
+      "failed": {
+        "bg": {
+          "$value": "#FBE6E3",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#B84A41",
+          "$type": "color",
+          "$description": "5.13:1 on white (non-text, needs 3:1)"
+        },
+        "fg": {
+          "$value": "#76201A",
+          "$type": "color",
+          "$description": "8.80:1 on its bg (text, AAA needs 7:1)"
+        }
+      },
+      "unknown": {
+        "bg": {
+          "$value": "#F1F3F6",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#66768A",
+          "$type": "color",
+          "$description": "4.64:1 on white (non-text, needs 3:1)"
+        },
+        "fg": {
+          "$value": "#2F3E50",
+          "$type": "color",
+          "$description": "9.81:1 on its bg (text, AAA needs 7:1)"
+        }
+      },
+      "done": {
+        "bg": {
+          "$value": "#DDE3E9",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#4A5A6C",
+          "$type": "color",
+          "$description": "7.07:1 on white (non-text, needs 3:1)"
+        },
+        "fg": {
+          "$value": "#1B2B3B",
+          "$type": "color",
+          "$description": "11.16:1 on its bg (text, AAA needs 7:1)"
+        }
+      }
+    },
+    "focus": {
+      "$value": "#0E3A5C",
+      "$type": "color",
+      "$description": "Focus ring. 11.81:1 on surface"
+    }
+  },
+  "font": {
+    "family": {
+      "sans": {
+        "$value": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "$type": "fontFamily"
+      },
+      "mono": {
+        "$value": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", Menlo, Consolas, monospace",
+        "$type": "fontFamily"
+      }
+    },
+    "style": {
+      "display": {
+        "mobile": {
+          "fontSize": "30px",
+          "lineHeight": "38px"
+        },
+        "desktop": {
+          "fontSize": "40px",
+          "lineHeight": "48px"
+        },
+        "fontWeight": 700,
+        "use": "Page title on a landing or summary screen"
+      },
+      "h1": {
+        "mobile": {
+          "fontSize": "26px",
+          "lineHeight": "34px"
+        },
+        "desktop": {
+          "fontSize": "32px",
+          "lineHeight": "40px"
+        },
+        "fontWeight": 700,
+        "use": "Screen title"
+      },
+      "h2": {
+        "mobile": {
+          "fontSize": "22px",
+          "lineHeight": "30px"
+        },
+        "desktop": {
+          "fontSize": "24px",
+          "lineHeight": "32px"
+        },
+        "fontWeight": 700,
+        "use": "Section title"
+      },
+      "h3": {
+        "mobile": {
+          "fontSize": "19px",
+          "lineHeight": "26px"
+        },
+        "desktop": {
+          "fontSize": "20px",
+          "lineHeight": "28px"
+        },
+        "fontWeight": 700,
+        "use": "Card title, issue ID"
+      },
+      "body-lg": {
+        "mobile": {
+          "fontSize": "18px",
+          "lineHeight": "28px"
+        },
+        "desktop": {
+          "fontSize": "18px",
+          "lineHeight": "28px"
+        },
+        "fontWeight": 400,
+        "use": "Introductions, empty-state copy"
+      },
+      "body": {
+        "mobile": {
+          "fontSize": "17px",
+          "lineHeight": "26px"
+        },
+        "desktop": {
+          "fontSize": "16px",
+          "lineHeight": "24px"
+        },
+        "fontWeight": 400,
+        "use": "Default reading text"
+      },
+      "label": {
+        "mobile": {
+          "fontSize": "16px",
+          "lineHeight": "24px"
+        },
+        "desktop": {
+          "fontSize": "16px",
+          "lineHeight": "24px"
+        },
+        "fontWeight": 600,
+        "use": "Buttons, form labels, tabs"
+      },
+      "status": {
+        "mobile": {
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "desktop": {
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "fontWeight": 700,
+        "use": "Status badge (medium). Large badge is 16/24"
+      },
+      "caption": {
+        "mobile": {
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "desktop": {
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "fontWeight": 500,
+        "use": "Meta text, ages, field captions. Nothing smaller than 14"
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$value": "0px",
+      "$type": "dimension"
+    },
+    "1": {
+      "$value": "4px",
+      "$type": "dimension"
+    },
+    "2": {
+      "$value": "8px",
+      "$type": "dimension"
+    },
+    "3": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "4": {
+      "$value": "16px",
+      "$type": "dimension"
+    },
+    "5": {
+      "$value": "20px",
+      "$type": "dimension"
+    },
+    "6": {
+      "$value": "24px",
+      "$type": "dimension"
+    },
+    "7": {
+      "$value": "28px",
+      "$type": "dimension"
+    },
+    "8": {
+      "$value": "32px",
+      "$type": "dimension"
+    },
+    "9": {
+      "$value": "48px",
+      "$type": "dimension"
+    },
+    "10": {
+      "$value": "64px",
+      "$type": "dimension"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$value": "6px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "10px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "14px",
+      "$type": "dimension"
+    },
+    "pill": {
+      "$value": "999px",
+      "$type": "dimension"
+    }
+  },
+  "shadow": {
+    "1": {
+      "$value": "0 1px 2px rgba(16,28,40,.10), 0 1px 1px rgba(16,28,40,.06)",
+      "$type": "shadow"
+    },
+    "2": {
+      "$value": "0 6px 16px rgba(16,28,40,.12), 0 1px 3px rgba(16,28,40,.08)",
+      "$type": "shadow"
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$value": "600px",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "840px",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "1200px",
+      "$type": "dimension"
+    }
+  },
+  "layout": {
+    "columns": {
+      "mobile": 4,
+      "tablet": 8,
+      "desktop": 12
+    },
+    "margin": {
+      "mobile": "16px",
+      "tablet": "24px",
+      "desktop": "32px"
+    },
+    "gutter": {
+      "mobile": "16px",
+      "tablet": "24px",
+      "desktop": "24px"
+    },
+    "contentMax": "1200px"
+  },
+  "touch": {
+    "min": {
+      "$value": "44px",
+      "$type": "dimension",
+      "$description": "WCAG 2.1 SC 2.5.5 (AAA). Applies to every interactive element."
+    },
+    "comfortable": {
+      "$value": "48px",
+      "$type": "dimension",
+      "$description": "Primary actions on mobile."
+    },
+    "gap": {
+      "$value": "8px",
+      "$type": "dimension"
+    }
+  },
+  "media": {
+    "thumbnail": {
+      "$value": "64px",
+      "$type": "dimension",
+      "$description": "Square device photo in an issue card. Optional slot; empty tile when no photo."
+    }
+  },
+  "deviceType": {
+    "ci-boot": {
+      "label": "Cochlear implant boot",
+      "icon": "lucide:ear",
+      "category": "Receiver attachment"
+    },
+    "ha-boot": {
+      "label": "Hearing aid boot",
+      "icon": "lucide:ear",
+      "category": "Receiver attachment"
+    },
+    "mic": {
+      "label": "Neck-worn microphone",
+      "icon": "lucide:mic",
+      "category": "Microphone"
+    },
+    "$description": "PROVISIONAL list supplied by the product owner. Icon shows the category only; the label is the source of truth."
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$value": "120ms",
+        "$type": "duration"
+      },
+      "base": {
+        "$value": "200ms",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "320ms",
+        "$type": "duration"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$value": "cubic-bezier(0.2, 0, 0, 1)",
+        "$type": "cubicBezier"
+      }
+    }
+  },
+  "status": {
+    "reported": {
+      "label": "Reported",
+      "icon": "lucide:flag",
+      "border": "solid",
+      "meaning": "Staff or the student reported the problem; the original device is not yet being worked on."
+    },
+    "repairing": {
+      "label": "Repairing",
+      "icon": "lucide:wrench",
+      "border": "solid",
+      "meaning": "The owner is troubleshooting or repairing the original device."
+    },
+    "waiting": {
+      "label": "Waiting",
+      "icon": "lucide:circle-pause",
+      "border": "solid",
+      "meaning": "A device the owner has received, with no work started yet. Shown apart from repair time."
+    },
+    "pending": {
+      "label": "Check pending",
+      "icon": "lucide:clock",
+      "border": "dashed",
+      "meaning": "A device was handed over and the receiver has not yet confirmed it works. Never shown as working."
+    },
+    "confirmed": {
+      "label": "Confirmed working",
+      "icon": "lucide:circle-check",
+      "border": "solid",
+      "meaning": "The receiver's device check passed. The only state that uses green."
+    },
+    "failed": {
+      "label": "Check failed",
+      "icon": "lucide:circle-alert",
+      "border": "solid",
+      "meaning": "The receiver's device check did not pass. The issue stays open."
+    },
+    "unknown": {
+      "label": "Compatibility unknown",
+      "icon": "lucide:circle-help",
+      "border": "dashed",
+      "meaning": "It is not known whether the loaner works with the student's devices."
+    }
+  }
+}

@@ -1,5 +1,29 @@
 # Product decisions
 
+## 2026-12-14: Defer automated design-consistency checks
+
+- **Decision:** Hold off on automated checks that keep styling consistent
+  (token sync, contrast, style lint, accessibility scan, and AI-assisted
+  review rules) until implementation begins.
+- **Rationale:** There is no application code to check yet, and the design
+  system is still changing. Trade-off: the three design-system files
+  (`style-guide.html`, `tokens.css`, `design-tokens.json`) are kept in
+  sync by hand until then, so they can drift.
+- **Affects:** [design-system/](design-system/)
+
+## 2026-12-14: Prototype device types limited to a neck-worn microphone and its two boots
+
+- **Decision:** The prototype covers three device types: the neck-worn
+  microphone, the cochlear implant boot, and the hearing aid boot.
+  Batteries and chargers are out of scope for now.
+- **Rationale:** A narrower set keeps one complete workflow demonstrable
+  within the time budget. Trade-off: the demo does not show how
+  accessories that may be replaced rather than repaired fit the issue,
+  device, and loaner tracks. How a boot's fit with the microphone is
+  shown is still open.
+- **Affects:** [VISION.md](VISION.md#scope-and-non-goals),
+  [design-system/](design-system/)
+
 ## 2026-12-06: Time measures run from the original's first report to the school
 
 - **Decision:** Time to interim is the time from the first report of the
