@@ -1,5 +1,124 @@
 # Product decisions
 
+## 2026-12-14: Durations show days and hours
+
+- **Decision:** Durations in the prototype show whole days and hours, for
+  example "1 day 5 hours" or "1 hour", and "Under 1 hour" below that.
+- **Rationale:** The audiologist's account runs in hours, such as 1 hour to a
+  working loaner and 29 hours to a confirmed original. Showing days only
+  would read 29 hours as "1 day". Trade-off: two units are a little longer
+  to read than one.
+- **Affects:** [business-rules.md](context/business-rules.md)
+
+## 2026-12-14: The prototype skips "Issued, check pending"; the loaner is checked at the handoff
+
+- **Decision:** In the prototype the audiologist checks the loaner at the
+  school and records the result in the same step as issuing it, so the
+  loaner is Confirmed working or Check failed and never Issued, check
+  pending. "Issued, check pending" is kept for a future feature where staff
+  or the student run the check after the handoff. This changes the first
+  stage change in the 2026-12-14 entry on the first prototype stage change:
+  that entry stays as written.
+- **Rationale:** In the audiologist's account the check happens on the spot,
+  so the pending state would last minutes. Trade-off: the prototype no longer
+  demonstrates that a pending device never looks working. That principle is
+  still in the design system and returns with the future feature.
+- **Affects:** [business-rules.md](context/business-rules.md),
+  [acceptance-criteria.md](context/acceptance-criteria.md),
+  [interaction-states.md](context/interaction-states.md)
+
+## 2026-12-14: Waiting for a part counts as in-house repair
+
+- **Decision:** When the audiologist is waiting for a part to be mailed in
+  after consulting manufacturer support, the original device stays in
+  Repairing, in-house repair. No new sub-state is added. This keeps the three
+  sub-states in "Repairing has three sub-states" as they are.
+- **Rationale:** The device is with the owner and the owner is doing the
+  repair, so the existing sub-state fits and the vocabulary stays small.
+  Trade-off: time spent waiting for a part is not shown apart from repair
+  time, which the "make waiting visible" experience principle asks for.
+- **Affects:** [customer-workflow.md](context/customer-workflow.md),
+  [VISION.md](VISION.md#experience-principles)
+
+## 2026-12-14: Loaner compatibility is assumed settled for the prototype
+
+- **Decision:** The prototype assumes every loaner works with the student's
+  own devices, because that compatibility work is done before a loaner
+  reaches the pool. The case where compatibility is unknown is an edge case
+  to mention, not to build.
+- **Rationale:** Keeps the slice small and the replacement picker simple.
+  Trade-off: the picker cannot warn about a loaner that will not pair, and
+  the "Compatibility unknown" state in the style guide goes unused here.
+- **Affects:** [business-rules.md](context/business-rules.md#assumptions),
+  [interaction-states.md](context/interaction-states.md#open)
+
+## 2026-12-14: Time to interim counts the first passed check on any loaner
+
+- **Decision:** Time to interim is the time from an issue's first report to
+  the first passed check on any loaner for that issue. A loaner that failed
+  its check never counts, and a later failure does not undo a measured time.
+  Replacement loaners come from the central office, of the same device type
+  as the issue's device. This answers the open question about how a failed
+  loaner counts, and refines the 2026-12-06 time-measures entry, which stays
+  as written.
+- **Rationale:** Ties the measure to the school's confirmation, as before.
+  Trade-off: after a later failure the student has no hearing access again,
+  and no measure covers that gap yet.
+- **Affects:** [VISION.md](VISION.md#initial-success-measures),
+  [business-rules.md](context/business-rules.md)
+
+## 2026-12-14: A failed loaner gets its own repair issue; the issue gets a replacement
+
+- **Decision:** A loaner that fails a device check is a device in need of
+  repair, so it starts its own repair cycle under a new issue number. Its
+  home site is the audiologist's home site, assumed to be a central office.
+  There is no loaner for a loaner. The current issue shows the loaner as
+  Check failed and needs a new loaner, which the owner selects. For the
+  prototype, the failed loaner's repair cycle and a device "show page" are
+  out of scope: the prototype shows the failure, the new issue number, and a
+  replacement loaner that follows the happy path on synthetic data. Device
+  identifiers link to a placeholder. This refines the two earlier entries on
+  a device that fails its check, which stay as written.
+- **Rationale:** Keeps one issue about one student's access and moves the
+  broken loaner into the repair flow that already exists for devices.
+  Trade-off: the prototype shows an issue number that leads nowhere, and how
+  a failed loaner counts toward time to interim is only proposed (first
+  passed check on any loaner for the issue), not confirmed.
+- **Affects:** [business-rules.md](context/business-rules.md),
+  [interaction-states.md](context/interaction-states.md)
+
+## 2026-12-14: Device checks can repeat, and the owner can record them
+
+- **Decision:** A device check can be recorded more than once on a loaner,
+  and each one is kept in an activity list. The owner can record a check
+  as well as staff or the student. Moving checks from the owner to staff is
+  a possible later feature ([brain dump](scratch/brain-dump.md)). This
+  changes the Confirmed working setter in the "Who sets each state" entry,
+  which stays as written.
+- **Rationale:** Routine checks recur, and the owner is the primary user, so
+  the prototype can demonstrate the check without a second role. Trade-off:
+  the activity cannot say which staff member or student ran the physical
+  check when the owner records it, and the school's confirmation is no longer
+  separate from the owner's own record.
+- **Affects:** [business-rules.md](context/business-rules.md),
+  [interaction-states.md](context/interaction-states.md)
+
+## 2026-12-14: First prototype stage change is the school's device check on an issued loaner
+
+- **Decision:** The React and TypeScript prototype, with a mock API and
+  acceptance tests, builds one stage change first: staff or the student
+  record the device check on a loaner that is Issued, check pending.
+  Passed makes it Confirmed working; failed sends it back to Reported.
+  Reporting, repair, return, and closing an issue are not built yet.
+- **Rationale:** This is the moment where a loaner being assigned must not
+  read as access restored, and it ends the clock for time to interim.
+  Trade-off: the prototype starts mid-story with seeded issues, and the
+  failed branch touches the open question of how a failed loaner counts
+  toward time to interim, which stays open.
+- **Affects:** [VISION.md](VISION.md#business-rules),
+  [business-rules.md](context/business-rules.md),
+  [acceptance-criteria.md](context/acceptance-criteria.md)
+
 ## 2026-12-14: Defer automated design-consistency checks
 
 - **Decision:** Hold off on automated checks that keep styling consistent

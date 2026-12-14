@@ -11,14 +11,16 @@
 | Role | Can do |
 |---|---|
 | Staff or the student | Report an issue. Run the device check and confirm it passed or failed. |
-| Owner (educational audiologist) | Mark Repairing and its sub-states, issue a loaner, mark a device or loaner Returned (check pending), and see every issue. |
+| Owner (educational audiologist) | Mark Repairing and its sub-states, issue a loaner, mark a device or loaner Returned (check pending), record a device check (staff and the student can too), and see every issue. |
 
 Whenever a device changes hands, the receiver checks it. Staff or the
 student check what comes to the school, and the owner checks what comes
 back to the owner.
 
-Open: whether staff and the student can both confirm, and whether the
-owner can override a confirmation.
+Staff, the student, and the owner can each record a check, and checks can
+repeat. Moving checks from the owner to staff is a possible later feature
+(see the [brain dump](../scratch/brain-dump.md)). Open: whether a recorded
+check can be corrected.
 
 ## Who sets each state
 
@@ -56,8 +58,13 @@ owner can override a confirmation.
   Issued (check pending). The device check passes: Confirmed working.
 - The loaner is returned only after the original is Confirmed working:
   Returned (check pending).
+- Prototype only: the owner checks the loaner at the handoff, so "Issued,
+  check pending" is not used. It is kept for a future feature where staff or
+  the student run the check later.
 - The Issued device check fails: the loaner is not Confirmed working. It
-  enters the original device cycle at Reported.
+  starts its own repair cycle under a new issue number, with the central
+  office as its home site, and the current issue needs a new loaner. The
+  loaner's repair cycle is not built in the prototype.
 - The Returned device check fails: it was Confirmed working before, so it
   goes back to Reported.
 - Early exits: if the original is fixed remotely, no loaner is issued. If
@@ -95,4 +102,5 @@ owner can override a confirmation.
 
 - Wording for the failure and waiting states.
 - What the owner sees when a loaner's compatibility with the student's
-  devices is unknown.
+  devices is unknown. The prototype assumes compatibility is already
+  settled and does not build this case.
